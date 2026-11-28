@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Booking | Volt & Flow</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',sans-serif}
+:root{
+--primary:#0b3b5c;
+--accent:#f5b041;
+--bg:#f8fafc;
+--muted:#64748b;
+--success:#0f7b4b;
+--danger:#dc2626;
+}
+body{background:var(--bg);color:#1e293b;line-height:1.6}
+.container{max-width:1100px;margin:auto;padding:0 22px}
+
+header{background:var(--primary);color:white;padding:17px 0}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:1.7rem;font-weight:800;text-decoration:none;color:white}
+.logo i{color:var(--accent);margin-right:8px}
+.home-btn{color:var(--accent);text-decoration:none;font-weight:700}
+
+.hero{text-align:center;padding:55px 15px 25px}
+.hero-icon{
+width:75px;height:75px;background:#fff0d5;color:var(--primary);
+border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:30px;margin:0 auto 18px
+}
+.hero h1{font-size:2.2rem;color:var(--primary);margin-bottom:8px}
+.hero p{color:var(--muted)}
+
+.track-card{
+max-width:600px;margin:20px auto 45px;background:white;
+padding:32px;border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,.06)
+}
+.track-card h2{color:var(--primary);margin-bottom:8px}
+.track-card .subtitle{color:var(--muted);margin-bottom:22px;font-size:.95rem}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-weight:650;margin-bottom:7px}
+.form-group input{
+width:100%;padding:14px 15px;border:1px solid #cbd5e1;
+border-radius:10px;font-size:1rem;outline:none
+}
+.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(245,176,65,.15)}
+.track-btn{
+width:100%;border:none;background:var(--accent);color:#172b3b;
+padding:14px;border-radius:35px;font-size:1rem;font-weight:750;
+cursor:pointer;transition:.2s
+}
+.track-btn:hover{background:#e09e2e}
+.track-btn:disabled{opacity:.65;cursor:not-allowed}
+
+.message{display:none;margin-top:18px;padding:14px;border-radius:10px;font-size:.92rem}
+.message.error{display:block;background:#fee2e2;color:#991b1b}
+.message.info{display:block;background:#dbeafe;color:#1e40af}
+
+.result{
+display:none;max-width:750px;margin:0 auto 50px;background:white;
+border-radius:18px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.06)
+}
+.result.show{display:block}
+.result-head{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center;margin-bottom:25px}
+.result-head h2{color:var(--primary)}
+.booking-id{color:var(--muted);font-size:.9rem}
+.status{
+padding:8px 16px;border-radius:30px;font-weight:750;font-size:.85rem
+}
+.status.pending{background:#fef3c7;color:#92400e}
+.status.inprogress{background:#dbeafe;color:#1e40af}
+.status.completed{background:#d1fae5;color:#065f46}
+.status.cancelled{background:#fee2e2;color:#991b1b}
+
+.details{
+display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:28px
+}
+.detail{
+background:#f8fafc;padding:17px;border-radius:12px;
+border:1px solid #e2e8f0
+}
+.detail small{display:block;color:var(--muted);margin-bottom:5px}
+.detail strong{color:var(--primary);overflow-wrap:anywhere}
+
+.progress-title{color:var(--primary);margin-bottom:20px}
+.timeline{position:relative;padding-left:34px}
+.timeline:before{
+content:"";position:absolute;left:11px;top:9px;bottom:12px;
+width:3px;background:#e2e8f0
+}
+.step{position:relative;margin-bottom:25px;color:#94a3b8}
+.step:before{
+content:"";position:absolute;left:-30px;top:5px;width:15px;height:15px;
+border-radius:50%;background:#cbd5e1;border:3px solid white;
+box-shadow:0 0 0 1px #cbd5e1
+}
+.step.done{color:var(--success)}
+.step.done:before{background:var(--success);box-shadow:0 0 0 1px var(--success)}
+.step strong{display:block;font-size:1rem}
+.step small{font-size:.85rem}
+
+.cancel-note{background:#fee2e2;color:#991b1b;padding:15px;border-radius:10px;margin-top:15px}
+footer{background:#071e2c;color:rgba(255,255,255,.7);padding:35px 0;text-align:center}
+footer a{color:var(--accent);text-decoration:none}
+
+@media(max-width:600px){
+.hero h1{font-size:1.7rem}
+.track-card,.result{padding:22px 18px}
+.details{grid-template-columns:1fr}
+.result-head{align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<a class="logo" href="index.html"><i class="fas fa-bolt"></i>Volt &amp; Flow</a>
+<a class="home-btn" href="index.html"><i class="fas fa-home"></i> Home</a>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-icon"><i class="fas fa-map-marked-alt"></i></div>
+<h1>Track Your Booking</h1>
+<p>Check your service booking status anytime.</p>
+</section>
+
+<main class="container">
+
+<section class="track-card">
+<h2><i class="fas fa-search"></i> Find Your Booking</h2>
+<p class="subtitle">Enter your Booking ID and registered mobile number.</p>
+
+<form id="trackForm">
+<div class="form-group">
+<label for="bookingCode">Booking ID</label>
+<input id="bookingCode" type="text" placeholder="Example: VF-12345678" required autocomplete="off">
+</div>
+
+<div class="form-group">
+<label for="phone">Mobile Number</label>
+<input id="phone" type="tel" placeholder="Enter registered mobile number" required maxlength="15" autocomplete="tel">
+</div>
+
+<button class="track-btn" id="trackButton" type="submit">
+<i class="fas fa-search"></i> Track Booking
+</button>
+</form>
+
+<div id="message" class="message" role="status"></div>
+</section>
+
+<section class="result" id="result">
+<div class="result-head">
+<div>
+<h2><i class="fas fa-clipboard-check"></i> Booking Details</h2>
+<div class="booking-id" id="resultCode"></div>
+</div>
+<span class="status" id="resultStatus"></span>
+</div>
+
+<div class="details">
+<div class="detail"><small>Customer Name</small><strong id="resultName">—</strong></div>
+<div class="detail"><small>Service</small><strong id="resultService">—</strong></div>
+<div class="detail"><small>Booking Date</small><strong id="resultDate">—</strong></div>
+<div class="detail"><small>Booking Amount</small><strong id="resultAmount">—</strong></div>
+</div>
+
+<h3 class="progress-title">Booking Progress</h3>
+<div class="timeline" id="timeline">
+<div class="step" data-step="pending">
+<strong>Booking Received</strong>
+<small>Your booking has been received.</small>
+</div>
+<div class="step" data-step="inprogress">
+<strong>Service In Progress</strong>
+<small>Our team is working on your service.</small>
+</div>
+<div class="step" data-step="completed">
+<strong>Service Completed</strong>
+<small>Your service has been completed.</small>
+</div>
+</div>
+
+<div id="cancelNote" class="cancel-note" style="display:none">
+<i class="fas fa-info-circle"></i> This booking has been cancelled.
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+<p>© 2026 Volt &amp; Flow. All Rights Reserved.</p>
+<p style="margin-top:8px"><a href="index.html">Back to Home</a></p>
+</div>
+</footer>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const form = document.getElementById("trackForm");
+const button = document.getElementById("trackButton");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+
+function showMessage(text,type="error"){
+message.textContent=text;
+message.className="message "+type;
+}
+
+function clearMessage(){
+message.textContent="";
+message.className="message";
+}
+
+function displayDate(value){
+if(!value)return "Not provided";
+const d=new Date(value+"T00:00:00");
+if(Number.isNaN(d.getTime()))return value;
+return d.toLocaleDateString("en-IN",{
+day:"2-digit",month:"short",year:"numeric"
+});
+}
+
+function showBooking(booking){
+const status=String(booking.booking_status||"pending").toLowerCase();
+
+document.getElementById("resultCode").textContent=
+"Booking ID: "+(booking.booking_code||"—");
+
+document.getElementById("resultName").textContent=booking.customer_name||"—";
+document.getElementById("resultService").textContent=booking.service||"—";
+document.getElementById("resultDate").textContent=displayDate(booking.preferred_date);
+document.getElementById("resultAmount").textContent=
+booking.amount ? "₹"+Number(booking.amount).toLocaleString("en-IN") : "To be confirmed";
+
+const statusElement=document.getElementById("resultStatus");
+statusElement.className="status "+status;
+statusElement.textContent=({
+pending:"Pending",
+inprogress:"In Progress",
+completed:"Completed",
+cancelled:"Cancelled"
+})[status]||status;
+
+const steps=[...document.querySelectorAll(".step")];
+
+steps.forEach(step=>{
+step.classList.remove("done");
+});
+
+document.getElementById("cancelNote").style.display=
+status==="cancelled"?"block":"none";
+
+if(status==="pending"||status==="inprogress"||status==="completed"){
+steps[0].classList.add("done");
+}
+if(status==="inprogress"||status==="completed"){
+steps[1].classList.add("done");
+}
+if(status==="completed"){
+steps[2].classList.add("done");
+}
+
+result.classList.add("show");
+result.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+form.addEventListener("submit",async function(event){
+event.preventDefault();
+clearMessage();
+result.classList.remove("show");
+
+const bookingCode=document.getElementById("bookingCode").value.trim();
+const phone=document.getElementById("phone").value.trim();
+
+if(!bookingCode||!phone){
+showMessage("Please enter Booking ID and mobile number.");
+return;
+}
+
+const digits=phone.replace(/\D/g,"");
+if(digits.length<10||digits.length>15){
+showMessage("Please enter a valid mobile number.");
+return;
+}
+
+button.disabled=true;
+button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Searching...';
+
+try{
+const {data,error}=await supabase.rpc("track_booking",{
+p_booking_code:bookingCode,
+p_phone:phone
+});
+
+if(error)throw error;
+
+if(!data||data.length===0){
+showMessage("Booking not found. Please check your Booking ID and mobile number.");
+return;
+}
+
+showBooking(data[0]);
+
+}catch(error){
+console.error("Tracking error:",error);
+showMessage("Unable to track booking: "+error.message);
+}finally{
+button.disabled=false;
+button.innerHTML='<i class="fas fa-search"></i> Track Booking';
+}
+});
+</script>
+
+</body>
+</html>

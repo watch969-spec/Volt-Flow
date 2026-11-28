@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Editor | Volt &amp; Flow</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}
+.editor{max-width:1100px;margin:25px auto;padding:15px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#e69b27}
+.panel{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 18px #00000009}
+h2{font-size:20px;margin-top:0}
+label{display:block;font-weight:700;font-size:14px;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #d8deea;border-radius:8px;font-size:15px;background:white}
+textarea{min-height:90px;resize:vertical}
+button,.link{padding:12px 17px;border:0;border-radius:8px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.65;cursor:not-allowed}
+.primary{background:#e69b27;color:#172033}
+.secondary{background:#edf0f5;color:#172033}
+.danger{background:#dc3545;color:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.upload-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.preset-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preset-btn{padding:6px 11px;font-size:12px;border-radius:6px;background:#f1f5f9;color:#172033;border:1px solid #cbd5e1;font-weight:600;cursor:pointer}
+.preset-btn:hover{background:#e2e8f0}
+.upload-note{font-size:13px;color:#475569}
+.message{padding:12px;border-radius:8px;margin:15px 0;display:none;overflow-wrap:anywhere}
+.success{display:block;background:#e0f7e8;color:#176b35}
+.error{display:block;background:#ffe6e6;color:#b42318}
+.item{border:1px solid #e3e7ef;border-radius:10px;padding:15px;margin-top:12px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.item h3{margin:0 0 6px}
+.sku-pill{display:inline-block;background:#edf0f5;color:#172033;font-family:monospace;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.item-thumb{width:96px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #e3e7ef;background:#f8fafc;flex-shrink:0}
+.preview-img{width:180px;height:126px;border-radius:8px;margin-top:10px;border:1px solid #e3e7ef;display:none;object-fit:cover;background:#f8fafc}
+.item-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.color-input{height:45px;padding:4px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.editor{padding:10px}.panel{padding:17px}}
+</style>
+</head>
+
+<body>
+<main class="editor">
+
+<header class="header">
+  <div class="logo">Volt <span>&amp; Flow</span> <small style="font-size:13px">Editor</small></div>
+  <div class="actions">
+    <a href="admin.html" class="link secondary">Admin Panel</a>
+    <a href="index.html" target="_blank" rel="noopener" class="link secondary">View Website</a>
+    <button type="button" class="danger" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<div id="message" class="message" role="status" aria-live="polite"></div>
+
+<section class="panel">
+<h2>Home Page Settings</h2>
+
+<label for="site_name">Website Name</label>
+<input id="site_name" placeholder="Volt &amp; Flow">
+
+<label for="hero_title">Home Page Heading</label>
+<input id="hero_title" placeholder="Powering Your Future">
+
+<label for="hero_description">Home Page Description</label>
+<textarea id="hero_description" placeholder="Short intro shown on the home page..."></textarea>
+
+<label for="hero_button">Button Text</label>
+<input id="hero_button" placeholder="Book a Service">
+
+<label for="hero_image">Banner Image URL</label>
+<input id="hero_image" type="url" placeholder="https://example.com/banner.jpg">
+<img id="hero_image_preview" class="preview-img" alt="Banner preview" referrerpolicy="no-referrer">
+
+<div class="grid">
+  <div>
+    <label for="background_color">Background Color</label>
+    <input type="color" id="background_color" class="color-input">
+  </div>
+  <div>
+    <label for="text_color">Text Color</label>
+    <input type="color" id="text_color" class="color-input">
+  </div>
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="saveHome">Save Home Page</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>About Us</h2>
+
+<label for="about_title">About Heading</label>
+<input id="about_title" placeholder="About Volt &amp; Flow">
+
+<label for="about_description">About Description</label>
+<textarea id="about_description" placeholder="Tell visitors about your experience, warranty, and team..."></textarea>
+
+<div class="actions">
+  <button type="button" class="primary" id="saveAbout">Save About</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Contact Settings</h2>
+
+<label for="contact_phone">Phone Number</label>
+<input id="contact_phone" type="tel" placeholder="+91 12345 67890">
+
+<label for="contact_email">Email Address</label>
+<input id="contact_email" type="email" placeholder="hello@voltandflow.in">
+
+<label for="contact_address">Business Address</label>
+<textarea id="contact_address" placeholder="Street, Area, City, Pincode"></textarea>
+
+<div class="actions">
+  <button type="button" class="primary" id="saveContact">Save Contact</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>Services Manager</h2>
+
+<div class="grid">
+  <div>
+    <label for="service_name">Service Name</label>
+    <input id="service_name" placeholder="Electrical Repair">
+  </div>
+  <div>
+    <label for="service_price">Service Price (₹)</label>
+    <input id="service_price" type="number" min="0" step="1" placeholder="500">
+  </div>
+</div>
+
+<label for="service_description">Service Description</label>
+<textarea id="service_description" placeholder="What is included in this service..."></textarea>
+
+<label for="service_image">Service Image URL</label>
+<input id="service_image" type="url" placeholder="https://example.com/service.jpg">
+<img id="service_image_preview" class="preview-img" alt="Service preview" referrerpolicy="no-referrer">
+
+<div class="actions">
+  <button type="button" class="primary" id="addService">Add Service</button>
+  <button type="button" class="secondary" id="cancelEdit" style="display:none">Cancel Edit</button>
+</div>
+
+<div id="servicesList"></div>
+</section>
+
+<section class="panel">
+<h2>Products Manager</h2>
+
+<div class="grid">
+  <div>
+    <label for="product_name">Product Name</label>
+    <input id="product_name" placeholder="16A Modular Switch">
+  </div>
+  <div>
+    <label for="product_sku">SKU Code</label>
+    <input id="product_sku" placeholder="VF-SW-16A">
+  </div>
+</div>
+
+<div class="grid">
+  <div>
+    <label for="product_price">Product Price (₹)</label>
+    <input id="product_price" type="number" min="0" step="0.01" placeholder="149">
+  </div>
+  <div>
+    <label for="product_stock">Stock Status</label>
+    <select id="product_stock">
+      <option value="in_stock">In Stock</option>
+      <option value="low_stock">Low Stock</option>
+      <option value="out_of_stock">Out of Stock</option>
+    </select>
+  </div>
+</div>
+
+<label for="product_description">Product Description</label>
+<textarea id="product_description" placeholder="Specifications, warranty, or usage notes..."></textarea>
+
+<label for="product_image">Product Image (Upload File, Pick Sample, or Paste URL)</label>
+<input id="product_image" type="url" placeholder="https://example.com/product.jpg or upload below">
+<div class="upload-row">
+  <input id="product_image_file" type="file" accept="image/*" style="display:none">
+  <button type="button" class="secondary" id="uploadProductImageBtn">Upload Image</button>
+  <span class="upload-note" id="productUploadStatus">JPG, PNG, WEBP up to 5MB</span>
+</div>
+<div class="preset-row">
+  <span class="upload-note">Quick samples:</span>
+  <button type="button" class="preset-btn" data-preset-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop">Switch / Socket</button>
+  <button type="button" class="preset-btn" data-preset-img="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop">MCB / Breaker</button>
+  <button type="button" class="preset-btn" data-preset-img="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&h=400&fit=crop">LED Light</button>
+  <button type="button" class="preset-btn" data-preset-img="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop">Tap / Plumbing</button>
+</div>
+<img id="product_image_preview" class="preview-img" alt="Product preview" referrerpolicy="no-referrer">
+
+<div class="actions">
+  <button type="button" class="primary" id="addProduct">Add Product</button>
+  <button type="button" class="secondary" id="cancelProductEdit" style="display:none">Cancel Edit</button>
+</div>
+
+<div id="productsList"></div>
+</section>
+
+<section class="panel">
+<h2>Website Section Visibility</h2>
+<p>Choose which sections should be visible on the website.</p>
+
+<div class="grid">
+  <div>
+    <label for="show_hero">Home Hero Section</label>
+    <select id="show_hero">
+      <option value="true">Show</option>
+      <option value="false">Hide</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="show_about">About Section</label>
+    <select id="show_about">
+      <option value="true">Show</option>
+      <option value="false">Hide</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="show_services">Services Section</label>
+    <select id="show_services">
+      <option value="true">Show</option>
+      <option value="false">Hide</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="show_contact">Contact Section</label>
+    <select id="show_contact">
+      <option value="true">Show</option>
+      <option value="false">Hide</option>
+    </select>
+  </div>
+</div>
+
+<div class="actions">
+  <button type="button" class="primary" id="saveVisibility">Save Visibility</button>
+</div>
+</section>
+
+</main>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const $ = id => document.getElementById(id);
+const CACHE_KEY = "volt_flow_site_content_cache_v1";
+const IMAGE_BUCKET = "order-images";
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const FALLBACK_PRODUCT_IMG = "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop";
+const FALLBACK_PLUMBING_IMG = "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop";
+
+let services = [];
+let products = [];
+let editingIndex = -1;
+let editingProductIndex = -1;
+
+function notify(text, type = "success") {
+  $("message").textContent = text;
+  $("message").className = "message " + type;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[c]);
+}
+
+function isSafeUrl(url) {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+function resolveProductImage(rawUrl, name = "", desc = "") {
+  if (isSafeUrl(rawUrl)) return rawUrl.trim();
+  const text = `${name} ${desc}`.toLowerCase();
+  return /tap|pipe|plumb|valve|shower|faucet|drain|water|leak/.test(text)
+    ? FALLBACK_PLUMBING_IMG
+    : FALLBACK_PRODUCT_IMG;
+}
+
+function bindImagePreview(inputId, previewId, fallbackUrl = "") {
+  const img = $(previewId);
+  const update = () => {
+    const val = $(inputId).value.trim();
+    if (isSafeUrl(val)) {
+      img.src = val;
+      img.style.display = "block";
+    } else if (fallbackUrl) {
+      img.src = fallbackUrl;
+      img.style.display = "block";
+    } else {
+      img.removeAttribute("src");
+      img.style.display = "none";
+    }
+  };
+  img.addEventListener("error", () => {
+    if (fallbackUrl && img.src !== fallbackUrl) {
+      img.src = fallbackUrl;
+      img.style.display = "block";
+    } else {
+      img.style.display = "none";
+    }
+  });
+  $(inputId).addEventListener("input", update);
+  $(inputId).addEventListener("change", update);
+  return update;
+}
+
+const syncHeroPreview = bindImagePreview("hero_image", "hero_image_preview");
+const syncServicePreview = bindImagePreview("service_image", "service_image_preview", FALLBACK_PRODUCT_IMG);
+const syncProductPreview = bindImagePreview("product_image", "product_image_preview", FALLBACK_PRODUCT_IMG);
+
+document.querySelectorAll("[data-preset-img]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $("product_image").value = btn.dataset.presetImg || FALLBACK_PRODUCT_IMG;
+    syncProductPreview();
+    $("productUploadStatus").textContent = "Sample image applied ✓";
+  });
+});
+
+function writeLocalCache(key, value) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+    existing[key] = value;
+    localStorage.setItem(CACHE_KEY, JSON.stringify(existing));
+  } catch {
+    // Ignore storage quota/privacy mode errors
+  }
+}
+
+function readLocalCache(key) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+    return existing[key];
+  } catch {
+    return undefined;
+  }
+}
+
+async function setBusy(buttonId, busy, busyLabel, idleLabel) {
+  const btn = $(buttonId);
+  if (!btn) return;
+  btn.disabled = busy;
+  btn.textContent = busy ? busyLabel : idleLabel;
+}
+
+async function uploadImageToStorage(file, folder = "products") {
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Please select a valid image file.");
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    throw new Error("Image size must be 5MB or less.");
+  }
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from(IMAGE_BUCKET)
+    .upload(path, file, { cacheControl: "3600", upsert: false });
+
+  if (uploadError) {
+    throw new Error(`${uploadError.message} (Verify bucket "${IMAGE_BUCKET}" exists and allows uploads.)`);
+  }
+
+  const { data } = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(path);
+  if (!data?.publicUrl) throw new Error("Failed to resolve uploaded image URL.");
+  return data.publicUrl;
+}
+
+async function checkAdmin() {
+  const { data, error } = await supabase.auth.getUser();
+
+  if (error || !data.user) {
+    location.href = "login.html";
+    return false;
+  }
+
+  const { data: admin, error: adminError } = await supabase
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", data.user.id)
+    .maybeSingle();
+
+  if (adminError || !admin) {
+    alert("Admin access required.");
+    await supabase.auth.signOut();
+    location.href = "login.html";
+    return false;
+  }
+
+  return true;
+}
+
+async function getContent(key) {
+  const { data, error } = await supabase
+    .from("site_content")
+    .select("content_value")
+    .eq("content_key", key)
+    .maybeSingle();
+
+  if (error) throw error;
+  const val = data?.content_value ?? readLocalCache(key) ?? {};
+  return val;
+}
+
+async function saveContent(key, value) {
+  const { error } = await supabase
+    .from("site_content")
+    .upsert({
+      content_key: key,
+      content_value: value,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "content_key" });
+
+  if (error) throw error;
+  writeLocalCache(key, value);
+}
+
+async function loadAll() {
+  try {
+    const home = await getContent("homepage");
+    $("site_name").value = home.site_name || "Volt & Flow";
+    $("hero_title").value = home.hero_title || "";
+    $("hero_description").value = home.hero_description || "";
+    $("hero_button").value = home.hero_button || "";
+    $("hero_image").value = home.hero_image || "";
+    $("background_color").value = /^#[0-9a-fA-F]{6}$/.test(home.background_color || "") ? home.background_color : "#ffffff";
+    $("text_color").value = /^#[0-9a-fA-F]{6}$/.test(home.text_color || "") ? home.text_color : "#172033";
+    syncHeroPreview();
+
+    const about = await getContent("about");
+    $("about_title").value = about.title || "";
+    $("about_description").value = about.description || "";
+
+    const contact = await getContent("contact");
+    $("contact_phone").value = contact.phone || "";
+    $("contact_email").value = contact.email || "";
+    $("contact_address").value = contact.address || "";
+
+    const serviceData = await getContent("services");
+    services = Array.isArray(serviceData.items) ? serviceData.items : [];
+    renderServices();
+
+    const productData = await getContent("products");
+    products = Array.isArray(productData.items) ? productData.items : [];
+    renderProducts();
+
+    const visibility = await getContent("visibility");
+    ["hero", "about", "services", "contact"].forEach(key => {
+      $("show_" + key).value = String(visibility[key] !== false);
+    });
+  } catch (error) {
+    notify("Load error: " + error.message, "error");
+  }
+}
+
+$("saveHome").addEventListener("click", async () => {
+  await setBusy("saveHome", true, "Saving...", "Save Home Page");
+  try {
+    await saveContent("homepage", {
+      site_name: $("site_name").value.trim(),
+      hero_title: $("hero_title").value.trim(),
+      hero_description: $("hero_description").value.trim(),
+      hero_button: $("hero_button").value.trim(),
+      hero_image: $("hero_image").value.trim(),
+      background_color: $("background_color").value,
+      text_color: $("text_color").value
+    });
+    notify("Home page settings saved!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("saveHome", false, "Saving...", "Save Home Page");
+  }
+});
+
+$("saveAbout").addEventListener("click", async () => {
+  await setBusy("saveAbout", true, "Saving...", "Save About");
+  try {
+    await saveContent("about", {
+      title: $("about_title").value.trim(),
+      description: $("about_description").value.trim()
+    });
+    notify("About section saved!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("saveAbout", false, "Saving...", "Save About");
+  }
+});
+
+$("saveContact").addEventListener("click", async () => {
+  await setBusy("saveContact", true, "Saving...", "Save Contact");
+  try {
+    await saveContent("contact", {
+      phone: $("contact_phone").value.trim(),
+      email: $("contact_email").value.trim(),
+      address: $("contact_address").value.trim()
+    });
+    notify("Contact settings saved!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("saveContact", false, "Saving...", "Save Contact");
+  }
+});
+
+function clearServiceForm() {
+  $("service_name").value = "";
+  $("service_price").value = "";
+  $("service_description").value = "";
+  $("service_image").value = "";
+  editingIndex = -1;
+  $("addService").textContent = "Add Service";
+  $("cancelEdit").style.display = "none";
+  syncServicePreview();
+}
+
+function renderServices() {
+  $("servicesList").innerHTML = services.map((s, i) => {
+    const imgSrc = resolveProductImage(s.image, s.name, s.description);
+    return `
+      <div class="item">
+        <div>
+          <h3>${escapeHTML(s.name)}</h3>
+          <p style="margin:0 0 6px;color:#475569">${escapeHTML(s.description || "")}</p>
+          <strong>₹${Number(s.price || 0).toLocaleString("en-IN")}</strong>
+          <div class="item-actions">
+            <button type="button" class="secondary" data-edit="${i}">Edit</button>
+            <button type="button" class="danger" data-delete="${i}">Delete</button>
+          </div>
+        </div>
+        <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(s.name)}" class="item-thumb" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_PRODUCT_IMG}'">
+      </div>
+    `;
+  }).join("") || "<p style=\"margin-top:12px;color:#475569\">No services added yet.</p>";
+
+  $("servicesList").querySelectorAll("[data-edit]").forEach(button => {
+    button.addEventListener("click", () => editService(Number(button.dataset.edit)));
+  });
+
+  $("servicesList").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteService(Number(button.dataset.delete)));
+  });
+}
+
+$("addService").addEventListener("click", async () => {
+  const name = $("service_name").value.trim();
+  const price = Number($("service_price").value);
+
+  if (!name || $("service_price").value === "" || !Number.isFinite(price) || price < 0) {
+    notify("Enter a valid service name and price.", "error");
+    return;
+  }
+
+  const isUpdate = editingIndex >= 0;
+  const idleText = isUpdate ? "Update Service" : "Add Service";
+  await setBusy("addService", true, "Saving...", idleText);
+
+  const rawImg = $("service_image").value.trim();
+  const item = {
+    name,
+    price,
+    description: $("service_description").value.trim(),
+    image: resolveProductImage(rawImg, name, $("service_description").value.trim())
+  };
+
+  const nextServices = [...services];
+  if (isUpdate) nextServices[editingIndex] = item;
+  else nextServices.push(item);
+
+  try {
+    await saveContent("services", { items: nextServices });
+    services = nextServices;
+    renderServices();
+    clearServiceForm();
+    notify(isUpdate ? "Service updated successfully!" : "Service added successfully!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("addService", false, "Saving...", isUpdate ? "Update Service" : "Add Service");
+  }
+});
+
+function editService(index) {
+  const s = services[index];
+  if (!s) return;
+  $("service_name").value = s.name || "";
+  $("service_price").value = s.price ?? "";
+  $("service_description").value = s.description || "";
+  $("service_image").value = s.image || "";
+  editingIndex = index;
+  $("addService").textContent = "Update Service";
+  $("cancelEdit").style.display = "inline-block";
+  syncServicePreview();
+  window.scrollTo({
+    top: document.querySelector("#service_name").getBoundingClientRect().top + window.scrollY - 100,
+    behavior: "smooth"
+  });
+}
+
+async function deleteService(index) {
+  if (!confirm("Delete this service?")) return;
+
+  const nextServices = services.filter((_, i) => i !== index);
+  try {
+    await saveContent("services", { items: nextServices });
+    services = nextServices;
+    if (editingIndex === index) clearServiceForm();
+    renderServices();
+    notify("Service deleted.");
+  } catch (e) {
+    notify(e.message, "error");
+  }
+}
+
+$("cancelEdit").addEventListener("click", clearServiceForm);
+
+function stockLabel(stock) {
+  return ({
+    in_stock: "In Stock",
+    low_stock: "Low Stock",
+    out_of_stock: "Out of Stock"
+  })[stock] || "In Stock";
+}
+
+function clearProductForm() {
+  $("product_name").value = "";
+  $("product_sku").value = "";
+  $("product_price").value = "";
+  $("product_stock").value = "in_stock";
+  $("product_description").value = "";
+  $("product_image").value = "";
+  $("productUploadStatus").textContent = "JPG, PNG, WEBP up to 5MB";
+  editingProductIndex = -1;
+  $("addProduct").textContent = "Add Product";
+  $("cancelProductEdit").style.display = "none";
+  syncProductPreview();
+}
+
+function renderProducts() {
+  $("productsList").innerHTML = products.map((p, i) => {
+    const imgSrc = resolveProductImage(p.image, p.name, p.description);
+    return `
+      <div class="item">
+        <div>
+          <h3>${escapeHTML(p.name)}</h3>
+          ${p.sku ? `<div class="sku-pill">SKU: ${escapeHTML(p.sku)}</div>` : ""}
+          <p style="margin:0 0 6px;color:#475569">${escapeHTML(p.description || "")}</p>
+          <strong>₹${Number(p.price || 0).toLocaleString("en-IN")}</strong>
+          <span style="margin-left:8px;font-size:13px;color:#475569">(${escapeHTML(stockLabel(p.stock))})</span>
+          <div class="item-actions">
+            <button type="button" class="secondary" data-prod-edit="${i}">Edit</button>
+            <button type="button" class="danger" data-prod-delete="${i}">Delete</button>
+          </div>
+        </div>
+        <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(p.name)}" class="item-thumb" referrerpolicy="no-referrer" onerror="this.src='${FALLBACK_PRODUCT_IMG}'">
+      </div>
+    `;
+  }).join("") || "<p style=\"margin-top:12px;color:#475569\">No products uploaded yet.</p>";
+
+  $("productsList").querySelectorAll("[data-prod-edit]").forEach(button => {
+    button.addEventListener("click", () => editProduct(Number(button.dataset.prodEdit)));
+  });
+
+  $("productsList").querySelectorAll("[data-prod-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteProduct(Number(button.dataset.prodDelete)));
+  });
+}
+
+$("uploadProductImageBtn").addEventListener("click", () => {
+  $("product_image_file").click();
+});
+
+$("product_image_file").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  const btn = $("uploadProductImageBtn");
+  const statusEl = $("productUploadStatus");
+  btn.disabled = true;
+  btn.textContent = "Uploading...";
+  statusEl.textContent = "Uploading image...";
+
+  try {
+    const publicUrl = await uploadImageToStorage(file, "products");
+    $("product_image").value = publicUrl;
+    syncProductPreview();
+    statusEl.textContent = "Uploaded ✓";
+    notify("Product image uploaded!");
+  } catch (error) {
+    statusEl.textContent = "Upload failed";
+    notify("Image upload failed: " + error.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Upload Image";
+    e.target.value = "";
+  }
+});
+
+$("addProduct").addEventListener("click", async () => {
+  const name = $("product_name").value.trim();
+  const sku = $("product_sku").value.trim().toUpperCase();
+  const price = Number($("product_price").value);
+
+  if (!name || $("product_price").value === "" || !Number.isFinite(price) || price < 0) {
+    notify("Enter a valid product name and price.", "error");
+    return;
+  }
+
+  const isUpdate = editingProductIndex >= 0;
+  const idleText = isUpdate ? "Update Product" : "Add Product";
+  await setBusy("addProduct", true, "Saving...", idleText);
+
+  const desc = $("product_description").value.trim();
+  const rawImg = $("product_image").value.trim();
+  const item = {
+    name,
+    sku,
+    price,
+    stock: $("product_stock").value || "in_stock",
+    description: desc,
+    image: resolveProductImage(rawImg, name, desc)
+  };
+
+  const nextProducts = [...products];
+  if (isUpdate) nextProducts[editingProductIndex] = item;
+  else nextProducts.push(item);
+
+  try {
+    await saveContent("products", { items: nextProducts });
+    products = nextProducts;
+    renderProducts();
+    clearProductForm();
+    notify(isUpdate ? "Product updated successfully!" : "Product added successfully!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("addProduct", false, "Saving...", isUpdate ? "Update Product" : "Add Product");
+  }
+});
+
+function editProduct(index) {
+  const p = products[index];
+  if (!p) return;
+  $("product_name").value = p.name || "";
+  $("product_sku").value = p.sku || "";
+  $("product_price").value = p.price ?? "";
+  $("product_stock").value = p.stock || "in_stock";
+  $("product_description").value = p.description || "";
+  $("product_image").value = resolveProductImage(p.image, p.name, p.description);
+  $("productUploadStatus").textContent = "JPG, PNG, WEBP up to 5MB";
+  editingProductIndex = index;
+  $("addProduct").textContent = "Update Product";
+  $("cancelProductEdit").style.display = "inline-block";
+  syncProductPreview();
+  window.scrollTo({
+    top: document.querySelector("#product_name").getBoundingClientRect().top + window.scrollY - 100,
+    behavior: "smooth"
+  });
+}
+
+async function deleteProduct(index) {
+  if (!confirm("Delete this product?")) return;
+
+  const nextProducts = products.filter((_, i) => i !== index);
+  try {
+    await saveContent("products", { items: nextProducts });
+    products = nextProducts;
+    if (editingProductIndex === index) clearProductForm();
+    renderProducts();
+    notify("Product deleted.");
+  } catch (e) {
+    notify(e.message, "error");
+  }
+}
+
+$("cancelProductEdit").addEventListener("click", clearProductForm);
+
+$("saveVisibility").addEventListener("click", async () => {
+  await setBusy("saveVisibility", true, "Saving...", "Save Visibility");
+  try {
+    await saveContent("visibility", {
+      hero: $("show_hero").value === "true",
+      about: $("show_about").value === "true",
+      services: $("show_services").value === "true",
+      contact: $("show_contact").value === "true"
+    });
+    notify("Visibility settings saved!");
+  } catch (e) {
+    notify(e.message, "error");
+  } finally {
+    await setBusy("saveVisibility", false, "Saving...", "Save Visibility");
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) {
+    notify(error.message, "error");
+    return;
+  }
+  location.href = "login.html";
+});
+
+if (await checkAdmin()) {
+  await loadAll();
+}
+</script>
+
+</body>
+</html>

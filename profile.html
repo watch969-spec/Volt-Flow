@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Volt & Flow</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #172033;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+    }
+
+    .logo span { color: #e69b27; }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+      margin-bottom: 20px;
+    }
+
+    h1 { margin-top: 0; font-size: 26px; }
+    h2 { font-size: 20px; margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 17px 0 7px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9deea;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus { border-color: #e69b27; }
+
+    button, .link {
+      display: inline-block;
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: #e69b27;
+      color: #172033;
+    }
+
+    .secondary {
+      background: #edf0f5;
+      color: #172033;
+    }
+
+    .danger {
+      background: #dc3545;
+      color: white;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .message {
+      display: none;
+      padding: 13px;
+      border-radius: 8px;
+      margin-top: 15px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .success {
+      display: block;
+      background: #e1f7e8;
+      color: #176b35;
+    }
+
+    .error {
+      display: block;
+      background: #ffe6e6;
+      color: #b42318;
+    }
+
+    .account-email {
+      color: #667085;
+      overflow-wrap: anywhere;
+    }
+
+    @media(max-width: 600px) {
+      .container { margin: 10px auto; padding: 14px; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="topbar">
+      <div class="logo">Volt <span>& Flow</span></div>
+
+      <div class="actions">
+        <a href="customer-dashboard.html" class="link secondary">
+          Dashboard
+        </a>
+        <a href="index.html" class="link secondary">Home</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h1>My Profile</h1>
+      <p class="account-email" id="accountEmail">Loading account...</p>
+
+      <form id="profileForm">
+        <label for="fullName">Full Name</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Enter your name"
+          required
+        >
+
+        <label for="mobile">Mobile Number</label>
+        <input
+          type="tel"
+          id="mobile"
+          placeholder="Enter mobile number"
+          maxlength="15"
+        >
+
+        <div class="actions">
+          <button type="submit" class="primary" id="saveProfile">
+            Save Profile
+          </button>
+        </div>
+      </form>
+
+      <div id="profileMessage" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Change Password</h2>
+
+      <form id="passwordForm">
+        <label for="newPassword">New Password</label>
+        <input
+          type="password"
+          id="newPassword"
+          placeholder="Enter new password"
+          minlength="6"
+          required
+        >
+
+        <label for="confirmPassword">Confirm New Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm new password"
+          minlength="6"
+          required
+        >
+
+        <div class="actions">
+          <button type="submit" class="primary" id="changePassword">
+            Update Password
+          </button>
+        </div>
+      </form>
+
+      <div id="passwordMessage" class="message"></div>
+    </section>
+
+    <section class="card">
+      <h2>Account</h2>
+      <p>Manage your Volt & Flow customer account.</p>
+
+      <div class="actions">
+        <a href="booking-tracking.html" class="link secondary">
+          Track Booking
+        </a>
+
+        <button type="button" class="danger" id="logoutBtn">
+          Logout
+        </button>
+      </div>
+
+      <div id="accountMessage" class="message"></div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const profileForm = document.getElementById("profileForm");
+    const passwordForm = document.getElementById("passwordForm");
+
+    const profileMessage = document.getElementById("profileMessage");
+    const passwordMessage = document.getElementById("passwordMessage");
+    const accountMessage = document.getElementById("accountMessage");
+
+    let currentUser = null;
+
+    function showMessage(element, message, type) {
+      element.textContent = message;
+      element.className = "message " + type;
+    }
+
+    async function loadProfile() {
+      const { data, error } = await supabase.auth.getUser();
+
+      if (error || !data.user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = data.user;
+
+      document.getElementById("accountEmail").textContent =
+        currentUser.email || "";
+
+      document.getElementById("fullName").value =
+        currentUser.user_metadata?.full_name || "";
+
+      document.getElementById("mobile").value =
+        currentUser.user_metadata?.mobile || "";
+    }
+
+    profileForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (!currentUser) return;
+
+      const button = document.getElementById("saveProfile");
+      button.disabled = true;
+      button.textContent = "Saving...";
+
+      const fullName =
+        document.getElementById("fullName").value.trim();
+
+      const mobile =
+        document.getElementById("mobile").value.trim();
+
+      if (!fullName) {
+        showMessage(profileMessage, "Please enter your name.", "error");
+        button.disabled = false;
+        button.textContent = "Save Profile";
+        return;
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
+        data: {
+          full_name: fullName,
+          mobile: mobile
+        }
+      });
+
+      button.disabled = false;
+      button.textContent = "Save Profile";
+
+      if (error) {
+        showMessage(profileMessage, error.message, "error");
+        return;
+      }
+
+      currentUser = data.user;
+
+      showMessage(
+        profileMessage,
+        "Your profile has been updated successfully!",
+        "success"
+      );
+    });
+
+    passwordForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const newPassword =
+        document.getElementById("newPassword").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (newPassword.length < 6) {
+        showMessage(
+          passwordMessage,
+          "Password must be at least 6 characters.",
+          "error"
+        );
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        showMessage(
+          passwordMessage,
+          "Passwords do not match.",
+          "error"
+        );
+        return;
+      }
+
+      const button = document.getElementById("changePassword");
+      button.disabled = true;
+      button.textContent = "Updating...";
+
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      button.disabled = false;
+      button.textContent = "Update Password";
+
+      if (error) {
+        showMessage(passwordMessage, error.message, "error");
+        return;
+      }
+
+      passwordForm.reset();
+
+      showMessage(
+        passwordMessage,
+        "Password updated successfully!",
+        "success"
+      );
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        showMessage(accountMessage, error.message, "error");
+        return;
+      }
+
+      window.location.href = "login.html";
+    });
+
+    loadProfile().catch(error => {
+      showMessage(profileMessage, error.message, "error");
+    });
+  </script>
+
+</body>
+</html>

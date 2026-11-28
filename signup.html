@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Volt &amp; Flow</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+:root{
+--primary:#0b3b5c;--primary-light:#1e5a7f;--accent:#f5b041;--accent-dark:#e09e2e;
+--gray-bg:#f8fafc;--text-dark:#1e293b;--text-muted:#475569;
+--shadow:0 18px 40px -12px rgba(11,59,92,.14);--radius:18px
+}
+body{min-height:100vh;background:linear-gradient(135deg,#0b3b5c 0%,#101f36 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:var(--text-dark)}
+.auth-card{width:100%;max-width:440px;background:#fff;border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.75rem;font-weight:800;color:var(--primary);margin-bottom:8px;text-decoration:none}
+.brand i{color:var(--accent-dark)}
+.subtitle{text-align:center;color:var(--text-muted);font-size:.94rem;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px;color:var(--text-dark)}
+.form-group input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font-size:.96rem;background:var(--gray-bg)}
+.form-group input:focus{outline:none;border-color:var(--primary);background:#fff}
+.btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#0a1e2b;font-weight:700;padding:13px 20px;border-radius:12px;border:0;cursor:pointer;font-size:1rem;transition:.2s;margin-top:6px}
+.btn:hover{background:var(--accent-dark)}
+.btn:disabled{opacity:.65;cursor:not-allowed}
+.msg{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:.9rem;display:none;overflow-wrap:anywhere}
+.msg.error{display:block;background:#fee2e2;color:#991b1b}
+.msg.success{display:block;background:#dcfce7;color:#166534}
+.links{margin-top:22px;padding-top:18px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+.links a{color:var(--primary);font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<main class="auth-card">
+  <a href="index.html" class="brand"><i class="fas fa-bolt"></i><span>Volt &amp; Flow</span></a>
+  <p class="subtitle">Create your account to book &amp; track services</p>
+
+  <form id="signupForm" novalidate>
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" required placeholder="Enter your full name">
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number (Optional)</label>
+      <input type="tel" id="phone" placeholder="10-digit mobile number">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+    </div>
+
+    <button type="submit" class="btn" id="signupBtn">
+      <i class="fas fa-user-plus"></i> Sign Up
+    </button>
+  </form>
+
+  <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+  <div class="links">
+    <a href="login.html">Already have an account? Login</a>
+    <a href="index.html"><i class="fas fa-arrow-left"></i> Home</a>
+  </div>
+</main>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const $ = id => document.getElementById(id);
+
+function showMsg(text, type) {
+  const el = $("msg");
+  el.textContent = text;
+  el.className = "msg " + type;
+}
+
+$("signupForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fullName = $("fullName").value.trim();
+  const phone = $("phone").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+
+  if (!fullName || !email || !password) {
+    showMsg("Please fill in your name, email, and password.", "error");
+    return;
+  }
+
+  if (password.length < 6) {
+    showMsg("Password must be at least 6 characters.", "error");
+    return;
+  }
+
+  const btn = $("signupBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+  $("msg").className = "msg";
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      showMsg("Account created! Redirecting to your profile...", "success");
+      setTimeout(() => {
+        window.location.replace("profile.html");
+      }, 900);
+    } else {
+      showMsg("Account created! Please check your email to verify your account, then log in.", "success");
+    }
+  } catch (err) {
+    showMsg(err.message || "Could not sign up. Please try again.", "error");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-user-plus"></i> Sign Up';
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt &amp; Flow | Electricity &amp; Plumbing Services</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XXXXXXXXXX');
+</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',sans-serif}
+:root{
+--primary:#0b3b5c;--primary-light:#1e5a7f;
+--dark-band:#0a111c;--dark-card:#131d2e;
+--accent:#f5b041;--accent-dark:#e09e2e;
+--gray-bg:#f8fafc;--card-bg:#fff;
+--text-dark:#1e293b;--text-muted:#475569;
+--shadow:0 10px 25px -5px rgba(0,0,0,.05);
+--radius:16px
+}
+body{background:var(--gray-bg);color:var(--text-dark);line-height:1.6}
+.container{max-width:1200px;margin:auto;padding:0 24px}
+h1,h2,h3{line-height:1.2;font-weight:700;letter-spacing:-.02em}
+h1{font-size:3rem}h2{font-size:2.2rem;margin-bottom:16px}
+h3{font-size:1.35rem;margin-bottom:10px}
+.section-title{text-align:center;margin-bottom:44px}
+.section-title .eyebrow{display:block;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-dark);margin-bottom:8px}
+.section-title h2{display:inline-block;border-bottom:4px solid var(--accent);padding-bottom:8px;color:var(--primary)}
+.section-title p{color:var(--text-muted);max-width:640px;margin:14px auto 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#0a1e2b;font-weight:700;padding:13px 28px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;transition:.2s;box-shadow:0 4px 12px #f5b0414d;font-size:.98rem}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-outline{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.35);color:white;box-shadow:none}
+.btn-outline:hover{background:rgba(255,255,255,.14);border-color:white}
+.btn-sm{padding:10px 18px;font-size:.9rem;width:100%;margin-top:14px;border-radius:10px}
+
+.offer-banner{background:linear-gradient(90deg,var(--accent),#f7c56e);color:#0a1e2b;text-align:center;padding:10px 16px;font-weight:600;position:relative}
+.close-banner{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.2rem;cursor:pointer}
+
+header{background:var(--dark-band);color:white;padding:14px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 14px rgba(0,0,0,.22);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-container{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative}
+.logo{font-size:1.65rem;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.logo i{color:var(--accent);font-size:1.85rem}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-weight:600;font-size:.92rem}
+.nav-links a:hover{color:var(--accent)}
+.call-btn{background:var(--accent);color:#0a1e2b;padding:9px 18px;border-radius:10px;font-weight:700;text-decoration:none;display:flex;gap:8px;align-items:center;font-size:.92rem}
+.call-btn:hover{background:var(--accent-dark)}
+.lang-toggle{display:flex;gap:4px}
+.lang-toggle button{background:#ffffff14;border:1px solid #ffffff2b;color:white;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:700}
+.lang-toggle button.active{background:var(--accent);color:#0a1e2b;border-color:var(--accent)}
+.menu-toggle{display:none;background:#ffffff19;border:1px solid #ffffff33;color:white;width:42px;height:42px;border-radius:10px;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;position:relative}
+.menu-dot{position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 2px var(--dark-band)}
+
+/* HERO SECTION */
+.hero{background:linear-gradient(105deg,rgba(10,17,28,.95) 0%,rgba(11,59,92,.84) 55%,rgba(10,17,28,.65) 100%),url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&h=800&fit=crop");color:white;padding:84px 0 112px;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative;z-index:1}
+.hero-content .eyebrow-tag{color:var(--accent);font-size:.88rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:14px}
+.hero-content h1{font-size:3.25rem;margin-bottom:18px;color:white}
+.hero-content h1 .highlight{color:var(--accent)}
+.hero-content p{font-size:1.12rem;color:rgba(255,255,255,.86);margin-bottom:28px;max-width:560px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:14px}
+.hero-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:#ffffff16;border:1px solid #ffffff26;padding:6px 14px;border-radius:999px;font-size:.9rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#4ade80}
+.area-checker{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap;max-width:460px}
+.area-checker input{flex:1;min-width:190px;padding:11px 16px;border-radius:10px;border:1px solid #ffffff44;background:#ffffff14;color:white}
+.area-checker input::placeholder{color:#cbd5e1}
+.area-checker button{background:var(--accent);color:#0a1e2b;border:0;padding:11px 20px;border-radius:10px;font-weight:700;cursor:pointer}
+.area-result{margin-top:8px;font-size:.9rem;font-weight:600}
+.area-result.ok{color:#4ade80}.area-result.no{color:#fca5a5}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);max-width:520px}
+.stat-item h3{font-size:1.75rem;color:var(--accent);margin-bottom:2px}
+.stat-item p{font-size:.86rem;color:rgba(255,255,255,.78);margin:0}
+.hero-showcase-card{background:rgba(19,29,46,.92);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px;box-shadow:0 24px 48px rgba(0,0,0,.38)}
+.hero-showcase-img{width:100%;height:260px;object-fit:cover;border-radius:14px;display:block;margin-bottom:14px}
+.hero-showcase-caption{display:flex;justify-content:space-between;align-items:center;gap:12px;color:white}
+.hero-showcase-caption strong{font-size:1rem}
+.hero-showcase-caption span{font-size:.82rem;background:rgba(245,176,65,.18);color:var(--accent);padding:4px 10px;border-radius:999px;font-weight:700}
+
+/* 4-PILLAR TRUST STRIP */
+.trust-strip-wrap{margin-top:-46px;position:relative;z-index:10}
+.trust-strip{background:var(--dark-band);color:white;border-radius:18px;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;box-shadow:0 18px 35px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08)}
+.trust-item{display:flex;align-items:flex-start;gap:14px}
+.trust-icon{width:42px;height:42px;border-radius:10px;background:rgba(245,176,65,.14);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.trust-item h4{font-size:.98rem;color:white;margin-bottom:2px}
+.trust-item p{font-size:.84rem;color:rgba(255,255,255,.7)}
+
+.services{padding:80px 0}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+.service-card{background:white;padding:28px 24px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #e2e8f0;transition:.2s;display:flex;flex-direction:column;justify-content:space-between}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 18px 30px rgba(15,23,42,.08);border-color:var(--accent)}
+.service-icon{font-size:1.6rem;color:var(--accent-dark);background:#fff7ed;border:1px solid #fed7aa;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:12px;margin-bottom:18px}
+.service-card h3{color:var(--primary)}
+.service-card p{color:var(--text-muted);font-size:.95rem}
+.service-card ul{list-style:none;margin-top:14px}
+.service-card li{padding:5px 0;color:var(--text-muted);font-size:.92rem}
+.service-card li i{color:var(--accent-dark);margin-right:8px}
+.learn-more-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:700;font-size:.88rem;color:var(--primary);text-decoration:none}
+.learn-more-link:hover{color:var(--accent-dark)}
+.custom-service-img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:16px}
+.custom-service-price{font-size:1.3rem;font-weight:800;color:var(--primary);margin-top:12px}
+
+/* WHY CHOOSE US DARK BAND */
+.why-us-band{background:var(--dark-band);color:white;padding:76px 0;margin:20px 0 0}
+.why-grid{display:grid;grid-template-columns:1fr 1.15fr .75fr;gap:36px;align-items:center}
+.why-photo{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.why-copy .eyebrow{color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+.why-copy h2{color:white;font-size:2rem;margin-bottom:12px}
+.why-copy h2 span{color:var(--accent)}
+.why-copy p{color:rgba(255,255,255,.78);font-size:.95rem;margin-bottom:18px}
+.why-checks{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.why-checks li{font-size:.9rem;color:rgba(255,255,255,.9);display:flex;align-items:center;gap:8px}
+.why-checks li i{color:var(--accent)}
+.why-stats-box{background:var(--dark-card);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:24px;text-align:center}
+.exp-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--accent);color:#0a1e2b;font-weight:800;margin-bottom:18px;line-height:1.1}
+.exp-badge strong{font-size:1.45rem}
+.exp-badge span{font-size:.68rem;letter-spacing:.08em}
+.why-metric{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}
+.why-metric strong{display:block;font-size:1.5rem;color:white}
+.why-metric span{font-size:.82rem;color:rgba(255,255,255,.7)}
+
+/* ABOUT SPLIT SECTION */
+.about-box{background:white;padding:36px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #e2e8f0;margin-bottom:44px}
+.about-split{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.about-box .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark);display:block;margin-bottom:6px}
+.about-box h3{color:var(--primary);font-size:1.75rem;margin-bottom:12px}
+.about-box p{color:var(--text-muted);margin-bottom:16px}
+.about-badges{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.about-badge-item{background:var(--gray-bg);border:1px solid #e2e8f0;padding:10px 12px;border-radius:10px;font-size:.88rem;font-weight:600;color:var(--primary)}
+.about-badge-item i{color:var(--accent-dark);margin-right:6px}
+.about-media-wrap{position:relative}
+.about-tech-img{width:100%;height:290px;object-fit:cover;border-radius:16px;display:block}
+.rating-float-card{position:absolute;bottom:-14px;right:14px;background:white;border:1px solid #e2e8f0;border-radius:14px;padding:12px 16px;box-shadow:0 14px 28px rgba(15,23,42,.14);text-align:center}
+.rating-float-card strong{display:block;font-size:1.25rem;color:var(--primary)}
+.rating-float-card .stars{color:#f59e0b;font-size:.85rem}
+.rating-float-card small{color:var(--text-muted);font-size:.75rem}
+
+/* 5-STEP PROCESS */
+.process-strip{background:white;border:1px solid #e2e8f0;border-radius:var(--radius);padding:28px;margin-top:36px;box-shadow:var(--shadow)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:18px;margin-top:18px}
+.process-step{background:var(--gray-bg);border:1px solid #e2e8f0;border-radius:12px;padding:16px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#0a1e2b;font-weight:800;font-size:.82rem;margin-bottom:10px}
+.process-step h4{color:var(--primary);font-size:.98rem;margin-bottom:4px}
+.process-step p{font-size:.84rem;color:var(--text-muted)}
+
+.pricing{padding:60px 0 80px;background:white;border-radius:40px 40px 0 0}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:24px}
+.price-card{background:var(--gray-bg);padding:28px 24px;border-radius:var(--radius);border:1px solid #e2e8f0;transition:.2s;display:flex;flex-direction:column;justify-content:space-between}
+.price-card:hover{border-color:var(--accent);background:white;transform:translateY(-4px);box-shadow:var(--shadow)}
+.price-card .price{font-size:2.2rem;font-weight:800;color:var(--primary);margin:12px 0 4px}
+.price-card .old-price{font-size:1rem;color:#94a3b8;text-decoration:line-through;font-weight:500;margin-left:6px}
+.price-card small{font-size:.95rem;font-weight:400;color:var(--text-muted)}
+.price-card .note{font-size:.85rem;color:var(--text-muted);margin-top:8px;padding-top:8px;border-top:1px dashed #cbd5e1}
+.product-card{padding:16px}
+.product-img-wrap{width:100%;height:165px;border-radius:12px;overflow:hidden;background:#ffffff;border:1px solid #e2e8f0;margin-bottom:14px;position:relative;display:flex;align-items:center;justify-content:center}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.product-img-wrap.uploaded img{object-fit:contain;padding:6px;background:#fff}
+.product-meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.product-tag{display:inline-block;background:#e8f0fe;color:var(--primary);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em}
+.product-tag.plumbing{background:#e0f2fe;color:#0369a1}
+.product-sku-badge{display:inline-block;background:#f1f5f9;color:#0f172a;font-family:monospace;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px;border:1px solid #cbd5e1;margin-bottom:6px}
+.stock-pill{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:20px}
+.stock-in{background:#d1fae5;color:#065f46}
+.stock-low{background:#fef3c7;color:#92400e}
+.stock-out{background:#fee2e2;color:#991b1b}
+.product-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.product-tabs button{background:var(--gray-bg);border:1px solid #cbd5e1;color:var(--text-dark);padding:8px 20px;border-radius:30px;font-weight:600;cursor:pointer;transition:.2s}
+.product-tabs button.active,.product-tabs button:hover{background:var(--primary);color:white;border-color:var(--primary)}
+.estimator-card{background:var(--gray-bg);border-radius:var(--radius);padding:24px;border:1px solid #e2e8f0;margin-top:24px}
+.estimator-card select{width:100%;padding:12px;margin-bottom:12px;border-radius:10px;border:1px solid #cbd5e1;background:white}
+.estimator-result{font-weight:700;color:var(--primary);font-size:1.2rem}
+.referral-card{background:linear-gradient(135deg,var(--primary),var(--primary-light));color:white;padding:32px;border-radius:var(--radius);text-align:center;margin-top:40px}
+.referral-card h3{color:var(--accent)}
+.referral-card .code{display:inline-block;background:#ffffff26;padding:8px 24px;border-radius:40px;font-family:monospace;font-size:1.2rem;margin:12px 0;border:1px dashed var(--accent)}
+.ba-container{position:relative;width:100%;height:220px;overflow:hidden;border-radius:12px}
+.ba-container img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.ba-container .after{clip-path:inset(0 50% 0 0)}
+.ba-slider{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
+.ba-divider{position:absolute;top:0;left:50%;width:3px;height:100%;background:white;z-index:2}
+
+/* EMERGENCY CTA STRIP */
+.cta-strip{background:var(--dark-band);color:white;padding:36px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.cta-strip-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.cta-strip h3{color:white;margin-bottom:4px}
+.cta-strip p{color:rgba(255,255,255,.76);font-size:.92rem;margin:0}
+.cta-strip-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.contact{padding:80px 0;background:var(--primary);color:white;border-radius:40px 40px 0 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h2{color:white}
+.contact-info p{opacity:.9;margin-bottom:32px}
+.contact-detail{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.contact-detail i{font-size:1.4rem;width:48px;height:48px;background:#ffffff1a;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.contact-form{background:white;padding:32px;border-radius:var(--radius);color:var(--text-dark)}
+.contact-form h3{margin-bottom:24px;color:var(--primary)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:500;margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;border:1px solid #cbd5e1;border-radius:12px;font-size:1rem;background:var(--gray-bg)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-group button{width:100%}
+.form-message{margin-top:16px;font-weight:500;overflow-wrap:anywhere}
+.form-message.success{color:#0f7b4b}
+.form-message.error{color:#b91c1c}
+.booking-slot{display:flex;gap:12px}
+.booking-slot>*{min-width:0;flex:1}
+.pay-btn{background:#0f7b4b;color:white;padding:12px 24px;border-radius:40px;border:0;font-weight:600;cursor:pointer}
+
+/* PART BOOKING OVERLAY PAGE */
+.part-booking-page{display:none;position:fixed;inset:0;background:rgba(7,30,44,.78);backdrop-filter:blur(4px);z-index:1200;overflow-y:auto;padding:24px 16px}
+.part-booking-page.open{display:flex;align-items:flex-start;justify-content:center}
+.part-booking-sheet{background:white;width:100%;max-width:860px;border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,.35);overflow:hidden;margin:auto;animation:sheetIn .22s ease}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.part-booking-topbar{background:var(--primary);color:white;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.part-booking-topbar h3{margin:0;font-size:1.25rem;display:flex;align-items:center;gap:10px}
+.part-back-btn{background:#ffffff1f;border:1px solid #ffffff33;color:white;padding:8px 16px;border-radius:30px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.part-back-btn:hover{background:#ffffff33}
+.part-booking-body{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;padding:28px}
+.part-summary-card{background:var(--gray-bg);border:1px solid #e2e8f0;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.part-summary-img{width:100%;height:180px;border-radius:12px;object-fit:cover;background:#e2e8f0;margin-bottom:14px}
+.qty-row{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;margin:14px 0}
+.qty-controls{display:flex;align-items:center;gap:12px}
+.qty-btn{width:32px;height:32px;border-radius:50%;border:0;background:var(--primary);color:white;font-weight:700;font-size:1.1rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--primary-light)}
+.install-toggle{display:flex;align-items:center;gap:10px;background:white;border:1px solid #cbd5e1;border-radius:12px;padding:10px 14px;font-size:.92rem;cursor:pointer;margin-bottom:14px}
+.install-toggle input{width:18px;height:18px;accent-color:var(--primary)}
+.bill-box{background:white;border:1px dashed #cbd5e1;border-radius:12px;padding:14px;font-size:.92rem}
+.bill-line{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--text-muted)}
+.bill-total{display:flex;justify-content:space-between;padding-top:8px;margin-top:8px;border-top:1px solid #e2e8f0;font-weight:800;font-size:1.15rem;color:var(--primary)}
+
+footer{background:#071e2c;color:#ffffffcc;padding:60px 0 32px;text-align:left;border-top:1px solid #ffffff14}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px;margin-bottom:40px}
+.footer-col h4{color:white;font-size:1.05rem;margin-bottom:16px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+.footer-col p{font-size:.92rem;color:#ffffffa6;margin-bottom:12px}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:9px;font-size:.9rem;color:#ffffffb3;display:flex;align-items:flex-start;gap:10px}
+.footer-col li i{color:var(--accent);margin-top:4px;width:16px;text-align:center}
+footer a{color:#ffffffcc;text-decoration:none;transition:.2s}
+footer a:hover{color:var(--accent)}
+.footer-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.footer-badge{background:#ffffff12;border:1px solid #ffffff22;color:#ffffffd9;font-size:.8rem;padding:4px 12px;border-radius:20px}
+.footer-socials{display:flex;gap:10px;margin-top:14px}
+.footer-socials a{width:36px;height:36px;border-radius:50%;background:#ffffff14;display:inline-flex;align-items:center;justify-content:center;color:white}
+.footer-socials a:hover{background:var(--accent);color:#0a1e2b}
+.footer-bottom{border-top:1px solid #ffffff1a;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;color:#ffffff8c}
+.footer-bottom-links{display:flex;flex-wrap:wrap;gap:16px}
+.float-btn{position:fixed;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;z-index:999;text-decoration:none;box-shadow:0 8px 20px #0004}
+.whatsapp-float{bottom:24px;right:24px;background:#25d366;color:white}
+.chat-float{bottom:96px;right:24px;background:var(--accent);color:#0a1e2b;cursor:pointer}
+.ba-container img{user-select:none}
+
+@media(max-width:960px){
+.hero-grid,.why-grid,.about-split{grid-template-columns:1fr}
+.why-checks,.about-badges{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+.hero-content h1{font-size:2.5rem}
+.contact-grid{grid-template-columns:1fr}
+.menu-toggle{display:inline-flex}
+.nav-links{display:none;flex-direction:column;align-items:flex-start;gap:12px;width:100%;background:var(--primary-light);padding:16px 20px;border-radius:16px;margin-top:8px;box-shadow:0 12px 24px #0003}
+.nav-links.mobile-open{display:flex}
+.nav-links a{width:100%;padding:6px 0}
+.part-booking-body{grid-template-columns:1fr}
+}
+@media(max-width:600px){.hero{padding:60px 0 74px}.hero-content h1{font-size:2.15rem}.hero-stats{gap:14px;grid-template-columns:1fr 1fr 1fr}.section-title h2{font-size:1.8rem}.hero-buttons .btn{width:100%}.float-btn{width:52px;height:52px}.booking-slot{flex-direction:column}.part-booking-body{padding:18px}}
+</style>
+</head>
+
+<body>
+
+<div class="offer-banner" id="offerBanner">
+<i class="fas fa-gift"></i> Limited Offer: <span id="bannerOfferText">Get ₹100 off your first booking!</span> Use code <strong id="bannerPromoCode">FIRST100</strong>
+<button type="button" class="close-banner" onclick="document.getElementById('offerBanner').style.display='none'">&times;</button>
+</div>
+
+<header>
+<div class="container nav-container">
+<div class="logo"><i class="fas fa-bolt"></i><span id="headerSiteName">Volt &amp; Flow</span></div>
+
+<div style="display:flex;align-items:center;gap:10px">
+<div class="lang-toggle">
+<button type="button" class="active" onclick="setLang('en',this)">EN</button>
+<button type="button" onclick="setLang('hi',this)">हिं</button>
+<button type="button" onclick="setLang('kn',this)">ಕ</button>
+</div>
+<a href="tel:+7991617570" id="headerCallLink" class="call-btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+<button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileMenu()">
+<i class="fas fa-bars"></i>
+<span class="menu-dot" aria-hidden="true"></span>
+</button>
+</div>
+
+<nav class="nav-links" id="navLinks">
+<a href="profile.html" class="action-link secondary">My Profile</a>
+<a href="booking-tracking.html">Track Your Booking</a>
+<a href="#services">Services</a>
+<a href="#why-us">Why Us</a>
+<a href="#pricing">Pricing</a>
+<a href="#products">Products</a>
+<a href="#gallery">Our Work</a>
+<a href="#reviews">Reviews</a>
+<a href="#contact">Contact</a>
+<a href="login.html"><i class="fas fa-user"></i> Login</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="heroSection">
+<div class="container hero-grid">
+<div class="hero-content">
+
+<span class="eyebrow-tag">15+ Years Experience • Licensed &amp; Insured</span>
+
+<h1 id="heroTitleEl" data-i18n="heroTitle">Trusted Electrical &amp; Plumbing <span class="highlight">Done Right.</span></h1>
+
+<p id="heroDescEl" data-i18n="heroSub">We provide reliable, safe, and high-quality electrical and plumbing services for homes and businesses with upfront pricing and guaranteed workmanship.</p>
+
+<div class="hero-buttons">
+<a href="#contact" class="btn" id="heroBookBtn"><i class="fas fa-calendar-check"></i> <span data-i18n="bookBtn">Get a Free Quote</span></a>
+<a href="#services" class="btn btn-outline"><i class="fas fa-bolt"></i> <span data-i18n="priceBtn">See Our Services</span></a>
+</div>
+
+<div class="hero-meta-row">
+<div class="avail-badge"><span class="dot" id="availDot"></span><span id="availabilityText">Available Now</span></div>
+</div>
+
+<div class="area-checker">
+<input type="text" id="areaInput" placeholder="Enter your pincode to check coverage">
+<button type="button" onclick="checkArea()">Check</button>
+</div>
+<div class="area-result" id="areaResult"></div>
+
+<div class="hero-stats">
+<div class="stat-item"><h3>15+</h3><p>Years Experience</p></div>
+<div class="stat-item"><h3>4.9★</h3><p>Customer Rating</p></div>
+<div class="stat-item"><h3>24/7</h3><p>Emergency Service</p></div>
+</div>
+</div>
+
+<div class="hero-showcase-card">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800&h=550&fit=crop" alt="Modern electrical panel and home service" class="hero-showcase-img" onerror="this.style.display='none'">
+<div class="hero-showcase-caption">
+<div>
+<strong>Same-Day Dispatch &amp; Genuine Parts</strong>
+<div style="font-size:.82rem;color:rgba(255,255,255,.72)">Wiring, MCBs, taps, leaks &amp; full fittings</div>
+</div>
+<span>ISI Certified</span>
+</div>
+</div>
+</div>
+</section>
+
+<div class="container trust-strip-wrap">
+<div class="trust-strip">
+<div class="trust-item">
+<div class="trust-icon"><i class="fas fa-clock"></i></div>
+<div><h4>24/7 Emergency Service</h4><p>We’re here when urgent faults happen</p></div>
+</div>
+<div class="trust-item">
+<div class="trust-icon"><i class="fas fa-tags"></i></div>
+<div><h4>Upfront Fixed Pricing</h4><p>Clear call-out &amp; item rates, no surprises</p></div>
+</div>
+<div class="trust-item">
+<div class="trust-icon"><i class="fas fa-user-shield"></i></div>
+<div><h4>Licensed &amp; Insured</h4><p>Trained, background-checked technicians</p></div>
+</div>
+<div class="trust-item">
+<div class="trust-icon"><i class="fas fa-award"></i></div>
+<div><h4>Satisfaction Guaranteed</h4><p>Clean workmanship &amp; 1-year warranty</p></div>
+</div>
+</div>
+</div>
+
+<section class="services" id="services">
+<div class="container">
+
+<div class="section-title">
+<span class="eyebrow">Our Services</span>
+<h2 data-i18n="servicesTitle">Complete Electrical &amp; Plumbing Solutions</h2>
+<p data-i18n="servicesSub">From switchboard upgrades and leaky taps to full rewiring and fittings — we handle every job cleanly.</p>
+</div>
+
+<div class="service-grid" id="defaultServicesGrid">
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-bolt"></i></div>
+<h3>Electrical Installations</h3>
+<p>New power points, modular switchboards, ceiling fans, and appliance circuits.</p>
+<ul>
+<li><i class="fas fa-check"></i> Wiring &amp; Rewiring</li>
+<li><i class="fas fa-check"></i> Light &amp; Fan Installation</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-sliders-h"></i></div>
+<h3>Switchboard &amp; MCB Upgrades</h3>
+<p>Keep your home or office safe with modern modular boards and MCB protection.</p>
+<ul>
+<li><i class="fas fa-check"></i> Switchboard &amp; Socket Repair</li>
+<li><i class="fas fa-check"></i> Overload &amp; Short-Circuit Fix</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+<h3>Lighting Solutions</h3>
+<p>Indoor panel lights, decorative fixtures, and bright energy-saving illumination.</p>
+<ul>
+<li><i class="fas fa-check"></i> LED Panel &amp; Spotlights</li>
+<li><i class="fas fa-check"></i> Dimmer &amp; Motion Sensors</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-wrench"></i></div>
+<h3>Plumbing &amp; Leak Repairs</h3>
+<p>Fast leak detection, drip-free tap &amp; mixer fitting, and drain unblocking.</p>
+<ul>
+<li><i class="fas fa-check"></i> Leak Detection &amp; Repair</li>
+<li><i class="fas fa-check"></i> Tap, Mixer &amp; Shower Fitting</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-water"></i></div>
+<h3>Pipes, Drains &amp; Geysers</h3>
+<p>Reliable pipe replacement, drain cleaning, and water heater servicing.</p>
+<ul>
+<li><i class="fas fa-check"></i> Drain Cleaning &amp; Pipe Fitting</li>
+<li><i class="fas fa-check"></i> Water Heater Repair</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="service-card">
+<div>
+<div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+<h3>Emergency &amp; Safety Checks</h3>
+<p>24/7 emergency call-outs, combo electrical + plumbing visits, and safety audits.</p>
+<ul>
+<li><i class="fas fa-check"></i> 24/7 Emergency Call-Out</li>
+<li><i class="fas fa-check"></i> Safety Compliance Inspections</li>
+</ul>
+</div>
+<a href="#contact" class="learn-more-link">Book Service <i class="fas fa-arrow-right"></i></a>
+</div>
+</div>
+
+<div class="service-grid" id="customServicesGrid" style="display:none;margin-top:32px"></div>
+
+<div class="process-strip">
+<div style="text-align:center">
+<span class="eyebrow" style="font-size:.76rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark)">Our Process</span>
+<h3 style="color:var(--primary);font-size:1.5rem;margin-top:4px">A Simple, Stress-Free Process</h3>
+</div>
+<div class="process-grid">
+<div class="process-step"><span class="step-num">01</span><h4>Get in Touch</h4><p>Call or fill the form with your issue or part needed.</p></div>
+<div class="process-step"><span class="step-num">02</span><h4>Transparent Quote</h4><p>Clear call-out fee and upfront item pricing.</p></div>
+<div class="process-step"><span class="step-num">03</span><h4>Schedule Slot</h4><p>Pick a convenient same-day or scheduled slot.</p></div>
+<div class="process-step"><span class="step-num">04</span><h4>We Get to Work</h4><p>Licensed technicians complete repairs safely.</p></div>
+<div class="process-step"><span class="step-num">05</span><h4>You’re All Set</h4><p>Clean finish with guaranteed workmanship.</p></div>
+</div>
+</div>
+
+<div class="service-card" style="margin-top:32px">
+<div>
+<h3><i class="fas fa-clipboard-check"></i> Monsoon Safety Checklist</h3>
+<p>Download our free electrical &amp; plumbing safety checklist before heavy rains.</p>
+</div>
+<div><a href="#" class="btn" style="margin-top:12px" onclick="toast('Download link coming soon!');return false;">Download PDF</a></div>
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US DARK BAND -->
+<section class="why-us-band" id="why-us">
+<div class="container why-grid">
+<img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=800&h=550&fit=crop" alt="Service van and plumbing tools" class="why-photo" onerror="this.style.display='none'">
+
+<div class="why-copy">
+<span class="eyebrow">Why Choose Us</span>
+<h2>Your Safety. <span>Our Priority.</span></h2>
+<p>With 15+ years of hands-on experience, we deliver electrical and plumbing solutions that are safe, neat, and built to last.</p>
+<ul class="why-checks">
+<li><i class="fas fa-check-circle"></i> 15+ Years Industry Experience</li>
+<li><i class="fas fa-check-circle"></i> Licensed &amp; Insured Technicians</li>
+<li><i class="fas fa-check-circle"></i> Upfront Pricing • No Hidden Costs</li>
+<li><i class="fas fa-check-circle"></i> Clean &amp; Tidy Workmanship</li>
+</ul>
+</div>
+
+<div class="why-stats-box">
+<div class="exp-badge"><strong>15+</strong><span>YEARS</span></div>
+<div class="why-metric"><strong>1,000+</strong><span>Jobs Completed</span></div>
+<div class="why-metric"><strong>500+</strong><span>Happy Customers</span></div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT US SPLIT SECTION -->
+<section class="services" id="about-wrapper" style="padding-bottom:20px">
+<div class="container">
+<div class="about-box" id="aboutSection">
+<div class="about-split">
+<div>
+<span class="eyebrow">About Us</span>
+<h3 id="aboutTitleEl">Local Technicians You Can Rely On</h3>
+<p id="aboutDescEl">Volt &amp; Flow serves homes, apartments, shops, and offices with dependable electrical and plumbing repairs, genuine spare parts, and prompt support.</p>
+<div class="about-badges">
+<div class="about-badge-item"><i class="fas fa-certificate"></i> Licensed &amp; Insured</div>
+<div class="about-badge-item"><i class="fas fa-rupee-sign"></i> Upfront Pricing</div>
+<div class="about-badge-item"><i class="fas fa-clock"></i> On Time, Every Time</div>
+<div class="about-badge-item"><i class="fas fa-shield-alt"></i> Workmanship Warranty</div>
+</div>
+<a href="#contact" class="btn">Learn More / Book Now <i class="fas fa-arrow-right"></i></a>
+</div>
+
+<div class="about-media-wrap">
+<img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800&h=550&fit=crop" alt="Technician inspecting electrical panel" class="about-tech-img" onerror="this.style.display='none'">
+<div class="rating-float-card">
+<div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<strong>4.9 / 5.0</strong>
+<small>Verified Customer Rating</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="services" id="gallery" style="padding-top:20px">
+<div class="container">
+<div class="section-title">
+<span class="eyebrow">Recent Work</span>
+<h2>Our Work</h2>
+<p>Drag the slider to see before &amp; after.</p>
+</div>
+
+<div class="service-grid">
+
+<div class="service-card" style="padding:12px">
+<div class="ba-container">
+<img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=400&fit=crop" alt="Electrical work">
+<img class="after" src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&h=400&fit=crop&sat=-100" alt="Electrical result">
+<div class="ba-divider"></div>
+<input type="range" min="0" max="100" value="50" class="ba-slider" oninput="moveSlider(this)">
+</div>
+<p style="text-align:center;margin-top:8px;font-weight:600">Switchboard Rewiring</p>
+</div>
+
+<div class="service-card" style="padding:12px">
+<div class="ba-container">
+<img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop" alt="Plumbing work">
+<img class="after" src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop&sat=-100" alt="Plumbing result">
+<div class="ba-divider"></div>
+<input type="range" min="0" max="100" value="50" class="ba-slider" oninput="moveSlider(this)">
+</div>
+<p style="text-align:center;margin-top:8px;font-weight:600">Leak Repair</p>
+</div>
+
+<div class="service-card" style="padding:12px">
+<div class="ba-container">
+<img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop" alt="Bathroom work">
+<img class="after" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop&sat=-100" alt="Bathroom result">
+<div class="ba-divider"></div>
+<input type="range" min="0" max="100" value="50" class="ba-slider" oninput="moveSlider(this)">
+</div>
+<p style="text-align:center;margin-top:8px;font-weight:600">Bathroom Fitting</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="pricing" id="pricing">
+<div class="container">
+
+<div class="section-title">
+<span class="eyebrow">Pricing &amp; Estimator</span>
+<h2 data-i18n="pricingTitle">Transparent Pricing</h2>
+<p data-i18n="pricingSub">No hidden charges. Pay for what you see.</p>
+</div>
+
+<div class="pricing-grid">
+<div class="price-card">
+<div>
+<i class="fas fa-tools" style="color:var(--accent-dark);font-size:1.3rem"></i>
+<div class="price"><span id="priceElectrician">₹349</span> <small>call-out</small></div>
+<h3>Electrician Visit</h3>
+</div>
+<p class="note">Includes diagnosis.</p>
+</div>
+
+<div class="price-card">
+<div>
+<i class="fas fa-faucet" style="color:var(--accent-dark);font-size:1.3rem"></i>
+<div class="price"><span id="pricePlumber">₹299</span> <small>call-out</small></div>
+<h3>Plumber Visit</h3>
+</div>
+<p class="note">Includes diagnosis.</p>
+</div>
+
+<div class="price-card">
+<div>
+<i class="fas fa-plug" style="color:var(--accent-dark);font-size:1.3rem"></i>
+<div class="price">₹599 <small>from</small></div>
+<h3>Switchboard Repair</h3>
+</div>
+<p class="note">Labor only. Materials extra.</p>
+</div>
+
+<div class="price-card">
+<div>
+<i class="fas fa-water" style="color:var(--accent-dark);font-size:1.3rem"></i>
+<div class="price">₹399 <small>from</small></div>
+<h3>Leak Fix</h3>
+</div>
+<p class="note">Labor only. Materials extra.</p>
+</div>
+</div>
+
+<div class="estimator-card">
+<h3><i class="fas fa-calculator"></i> Instant Price Estimator</h3>
+
+<select id="estService">
+<option value="">Select service...</option>
+<option value="electrical">Electrical</option>
+<option value="plumbing">Plumbing</option>
+<option value="both">Both / Emergency</option>
+</select>
+
+<select id="estJob">
+<option value="">Select job type...</option>
+<option value="small">Small repair</option>
+<option value="medium">Medium job</option>
+<option value="large">Large job</option>
+</select>
+
+<div class="estimator-result" id="estResult">Estimated cost: —</div>
+<p style="font-size:.85rem;color:var(--text-muted)">Final quote after on-site diagnosis. Materials extra.</p>
+</div>
+
+<div class="referral-card">
+<h3><i class="fas fa-gift"></i> Refer a Friend, Both Get ₹200 Off</h3>
+<p>Share your code with a neighbour.</p>
+<div class="code" id="displayReferralCode">VOLT200</div>
+<p><a href="#" onclick="copyReferralCode();return false;" style="color:var(--accent)">Copy code</a></p>
+</div>
+</div>
+</section>
+
+<section class="services" id="products">
+<div class="container">
+<div class="section-title">
+<span class="eyebrow">Spare Parts Catalog</span>
+<h2>Products &amp; Spare Parts Price List</h2>
+<p>Genuine ISI-marked electrical &amp; plumbing products supplied at transparent discounted rates with installation support.</p>
+</div>
+
+<div class="product-tabs">
+<button type="button" class="active" onclick="filterProducts('all',this)">All Products</button>
+<button type="button" onclick="filterProducts('electrical',this)">Electrical</button>
+<button type="button" onclick="filterProducts('plumbing',this)">Plumbing</button>
+</div>
+
+<div class="pricing-grid" id="productGrid">
+
+<div class="price-card product-card" data-category="electrical">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop" alt="Modular Switch & Socket Set" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag">Electrical</span>
+<span class="product-sku-badge">SKU: VF-SW-6A16A</span>
+</div>
+<h3>Modular Switch &amp; Socket Set (6A/16A)</h3>
+<div class="price">₹249 <span class="old-price">₹320</span> <small>/ set</small></div>
+<p class="note">Anchor / Havells ISI certified. 2-Year Warranty.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'Modular Switch & Socket Set (6A/16A)',sku:'VF-SW-6A16A',price:249,unit:'set',service:'electrical',desc:'Anchor / Havells ISI certified. 2-Year Warranty.',img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="electrical">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop" alt="MCB Circuit Breaker" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag">Electrical</span>
+<span class="product-sku-badge">SKU: VF-MCB-1P2P</span>
+</div>
+<h3>MCB Circuit Breaker (Single / Double Pole)</h3>
+<div class="price">₹399 <span class="old-price">₹510</span> <small>/ unit</small></div>
+<p class="note">Schneider / Legrand 16A–32A overload protection.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'MCB Circuit Breaker (Single / Double Pole)',sku:'VF-MCB-1P2P',price:399,unit:'unit',service:'electrical',desc:'Schneider / Legrand 16A–32A overload protection.',img:'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="electrical">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&h=400&fit=crop" alt="LED Ceiling Panel Light" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag">Electrical</span>
+<span class="product-sku-badge">SKU: VF-LED-18W</span>
+</div>
+<h3>LED Ceiling Panel Light (15W / 18W)</h3>
+<div class="price">₹449 <span class="old-price">₹599</span> <small>/ piece</small></div>
+<p class="note">Philips / Syska Cool White. 2-Year Brand Warranty.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'LED Ceiling Panel Light (15W / 18W)',sku:'VF-LED-18W',price:449,unit:'piece',service:'electrical',desc:'Philips / Syska Cool White. 2-Year Brand Warranty.',img:'https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="electrical">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&h=400&fit=crop" alt="BLDC Energy-Saving Ceiling Fan" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag">Electrical</span>
+<span class="product-sku-badge">SKU: VF-FAN-BLDC</span>
+</div>
+<h3>BLDC Energy-Saving Ceiling Fan (1200mm)</h3>
+<div class="price">₹2,899 <span class="old-price">₹3,499</span> <small>/ unit</small></div>
+<p class="note">Atomberg / Crompton with Remote. 3-Year Warranty.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'BLDC Energy-Saving Ceiling Fan (1200mm)',sku:'VF-FAN-BLDC',price:2899,unit:'unit',service:'electrical',desc:'Atomberg / Crompton with Remote. 3-Year Warranty.',img:'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="plumbing">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop" alt="Brass Pillar Cock / Sink Tap" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag plumbing">Plumbing</span>
+<span class="product-sku-badge">SKU: VF-TAP-BRS</span>
+</div>
+<h3>Brass Pillar Cock / Sink Tap</h3>
+<div class="price">₹649 <span class="old-price">₹850</span> <small>/ piece</small></div>
+<p class="note">Jaquar / Hindware chrome finish, drip-free cartridge.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'Brass Pillar Cock / Sink Tap',sku:'VF-TAP-BRS',price:649,unit:'piece',service:'plumbing',desc:'Jaquar / Hindware chrome finish, drip-free cartridge.',img:'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="plumbing">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&h=400&fit=crop" alt="Health Faucet Jet Spray Kit" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag plumbing">Plumbing</span>
+<span class="product-sku-badge">SKU: VF-JST-SS12</span>
+</div>
+<h3>Health Faucet Jet Spray Kit (SS Hose)</h3>
+<div class="price">₹549 <span class="old-price">₹720</span> <small>/ kit</small></div>
+<p class="note">Includes 1.2m flexible stainless hose &amp; wall hook.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'Health Faucet Jet Spray Kit (SS Hose)',sku:'VF-JST-SS12',price:549,unit:'kit',service:'plumbing',desc:'Includes 1.2m flexible stainless hose & wall hook.',img:'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+<div class="price-card product-card" data-category="plumbing">
+<div>
+<div class="product-img-wrap">
+<img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop" alt="Overhead Rain Shower Head" onerror="this.style.display='none'">
+</div>
+<div class="product-meta-row">
+<span class="product-tag plumbing">Plumbing</span>
+<span class="product-sku-badge">SKU: VF-SHW-8IN</span>
+</div>
+<h3>Overhead Rain Shower Head (8-Inch)</h3>
+<div class="price">₹899 <span class="old-price">₹1,199</span> <small>/ unit</small></div>
+<p class="note">Anti-clog silicone nozzles, rust-proof SS body.</p>
+</div>
+<button type="button" class="btn btn-sm" onclick="openPartBooking({name:'Overhead Rain Shower Head (8-Inch)',sku:'VF-SHW-8IN',price:899,unit:'unit',service:'plumbing',desc:'Anti-clog silicone nozzles, rust-proof SS body.',img:'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop'})"><i class="fas fa-cart-plus"></i> Book with Part</button>
+</div>
+
+</div>
+
+<div class="pricing-grid" id="uploadedProductGrid" style="margin-top:24px"></div>
+</div>
+</section>
+
+<section class="services" id="reviews" style="padding-top:0">
+<div class="container">
+<div class="section-title">
+<span class="eyebrow">What Our Clients Say</span>
+<h2>Trusted By Homes &amp; Businesses</h2>
+<p>Verified feedback from customers across repairs, fittings, and spare part installations.</p>
+</div>
+<div class="service-grid">
+<div class="service-card">
+<div>
+<div style="color:#f59e0b;margin-bottom:10px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p>"Fixed a tripped MCB and replaced our living room switchboard cleanly. Clear pricing and punctual arrival."</p>
+</div>
+<p style="margin-top:14px;font-weight:700;color:var(--primary)">— Rakesh Verma</p>
+</div>
+<div class="service-card">
+<div>
+<div style="color:#f59e0b;margin-bottom:10px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p>"Arrived quickly for a kitchen sink leak and installed a new mixer tap with zero mess left behind."</p>
+</div>
+<p style="margin-top:14px;font-weight:700;color:var(--primary)">— Neha Kapoor</p>
+</div>
+<div class="service-card">
+<div>
+<div style="color:#f59e0b;margin-bottom:10px"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p>"Booked a BLDC fan and ceiling panel light together. Honest rates and helpful technician."</p>
+</div>
+<p style="margin-top:14px;font-weight:700;color:var(--primary)">— Arvind Joshi</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta-strip">
+<div class="container cta-strip-inner">
+<div>
+<h3>Need an Electrician or Plumber Today?</h3>
+<p>Fast response for urgent faults, fittings, and spare part delivery across your area.</p>
+</div>
+<div class="cta-strip-actions">
+<a href="tel:+911234567890" id="stripCallLink" class="btn btn-outline"><i class="fas fa-phone-alt"></i> Call Now</a>
+<a href="#contact" class="btn">Get a Free Quote <i class="fas fa-arrow-right"></i></a>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container contact-grid">
+<div class="contact-info">
+<h2>Book a Service or Part</h2>
+<p>Need an urgent repair or spare part delivery with installation? Send your request and our team will confirm your slot.</p>
+<div class="contact-detail">
+<i class="fas fa-phone-alt"></i>
+<div><strong>Phone</strong><div id="contactPhoneText">+91 12345 67890</div></div>
+</div>
+<div class="contact-detail">
+<i class="fas fa-envelope"></i>
+<div><strong>Email</strong><div id="contactEmailText">hello@voltandflow.in</div></div>
+</div>
+<div class="contact-detail">
+<i class="fas fa-map-marker-alt"></i>
+<div><strong>Address</strong><div id="contactAddressText">Varanasi, Uttar Pradesh, India</div></div>
+</div>
+</div>
+
+<form class="contact-form" id="bookingForm">
+<h3>Quick Service Booking</h3>
+<div class="form-group">
+<label for="name">Your Name</label>
+<input type="text" id="name" required placeholder="Enter full name">
+</div>
+<div class="form-group">
+<label for="phone">Phone Number</label>
+<input type="tel" id="phone" required placeholder="10-digit mobile number">
+</div>
+<div class="form-group">
+<label for="service">Service Type</label>
+<select id="service">
+<option value="electrical">Electrical Service</option>
+<option value="plumbing">Plumbing Service</option>
+<option value="both">Electrical + Plumbing Combo</option>
+</select>
+</div>
+<div class="form-group booking-slot">
+<div>
+<label for="date">Preferred Date</label>
+<input type="date" id="date">
+</div>
+<div>
+<label for="time">Preferred Time</label>
+<select id="time">
+<option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+<option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+<option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="message">Issue / Notes</label>
+<textarea id="message" placeholder="Describe the issue or address..."></textarea>
+</div>
+<div class="form-group">
+<button type="submit" class="btn" id="bookingSubmitBtn"><i class="fas fa-check"></i> Confirm Booking</button>
+</div>
+<div class="form-message" id="formMessage"></div>
+</form>
+</div>
+</section>
+
+</main>
+
+<!-- PART BOOKING OVERLAY MODAL -->
+<div class="part-booking-page" id="partBookingOverlay" role="dialog" aria-modal="true" aria-labelledby="partModalTitle">
+<div class="part-booking-sheet">
+<div class="part-booking-topbar">
+<h3 id="partModalTitle"><i class="fas fa-cart-plus"></i> Book Spare Part &amp; Installation</h3>
+<button type="button" class="part-back-btn" onclick="closePartBooking()"><i class="fas fa-arrow-left"></i> Back</button>
+</div>
+
+<div class="part-booking-body">
+<div class="part-summary-card">
+<div>
+<img id="partImg" src="" alt="Selected part" class="part-summary-img" onerror="this.style.display='none'">
+<div class="product-meta-row">
+<span class="product-tag" id="partCategoryTag">Electrical</span>
+<span class="product-sku-badge" id="partSkuBadge">SKU: —</span>
+</div>
+<h3 id="partName" style="color:var(--primary);margin-bottom:6px">Product Name</h3>
+<p id="partDesc" style="font-size:.9rem;color:var(--text-muted)"></p>
+
+<div class="qty-row">
+<strong>Quantity</strong>
+<div class="qty-controls">
+<button type="button" class="qty-btn" onclick="changePartQty(-1)" aria-label="Decrease quantity">−</button>
+<span id="partQty" style="font-weight:700;min-width:20px;text-align:center">1</span>
+<button type="button" class="qty-btn" onclick="changePartQty(1)" aria-label="Increase quantity">+</button>
+</div>
+</div>
+
+<label class="install-toggle">
+<input type="checkbox" id="includeInstall" checked onchange="updatePartBill()">
+<span>Include Technician Installation (+₹199)</span>
+</label>
+</div>
+
+<div class="bill-box">
+<div class="bill-line"><span>Unit Price</span><strong id="billUnitPrice">₹0</strong></div>
+<div class="bill-line"><span>Parts Subtotal</span><span id="billPartsTotal">₹0</span></div>
+<div class="bill-line"><span>Installation</span><span id="billInstallFee">₹199</span></div>
+<div class="bill-total"><span>Total Payable</span><span id="billGrandTotal">₹0</span></div>
+</div>
+</div>
+
+<form id="partBookingForm">
+<div class="form-group">
+<label for="partCustomerName">Your Name</label>
+<input type="text" id="partCustomerName" required placeholder="Enter full name">
+</div>
+<div class="form-group">
+<label for="partCustomerPhone">Phone Number</label>
+<input type="tel" id="partCustomerPhone" required placeholder="10-digit mobile number">
+</div>
+<div class="form-group booking-slot">
+<div>
+<label for="partDate">Preferred Date</label>
+<input type="date" id="partDate">
+</div>
+<div>
+<label for="partTime">Preferred Time</label>
+<select id="partTime">
+<option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+<option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+<option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="partAddress">Delivery / Service Address</label>
+<textarea id="partAddress" required placeholder="House/flat number, street, landmark, pincode"></textarea>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button type="submit" class="btn" id="partSubmitBtn" style="flex:1"><i class="fas fa-check-circle"></i> Place Part Order</button>
+<button type="button" class="pay-btn" onclick="toast('Pay on delivery or UPI after technician confirmation.')">UPI / Pay Later</button>
+</div>
+<div class="form-message" id="partFormMessage"></div>
+</form>
+</div>
+</div>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h4><i class="fas fa-bolt"></i> Volt &amp; Flow</h4>
+<p>Providing reliable, safe, and high-quality electrical &amp; plumbing solutions and spare parts.</p>
+<div class="footer-badges">
+<span class="footer-badge">ISI Certified Parts</span>
+<span class="footer-badge">1-Yr Workmanship</span>
+</div>
+<div class="footer-socials">
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<ul>
+<li><i class="fas fa-angle-right"></i> <a href="#services">Services</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#why-us">Why Choose Us</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#pricing">Pricing</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#products">Products &amp; Parts</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="booking-tracking.html">Track Booking</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Our Services</h4>
+<ul>
+<li><i class="fas fa-angle-right"></i> <a href="#services">Electrical Installations</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#services">Switchboard &amp; MCB Upgrades</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#services">Lighting Solutions</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#services">Plumbing &amp; Leak Repairs</a></li>
+<li><i class="fas fa-angle-right"></i> <a href="#services">24/7 Emergency Service</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Contact Us</h4>
+<ul>
+<li><i class="fas fa-phone"></i> <span id="footerPhone">+91 12345 67890</span></li>
+<li><i class="fas fa-envelope"></i> <span id="footerEmail">hello@voltandflow.in</span></li>
+<li><i class="fas fa-map-marker-alt"></i> <span id="footerAddress">Varanasi, Uttar Pradesh</span></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 Volt &amp; Flow. All rights reserved.</span>
+<div class="footer-bottom-links">
+<a href="#pricing">Pricing</a>
+<a href="#contact">Book Now</a>
+<a href="login.html">Admin / Login</a>
+</div>
+</div>
+</div>
+</footer>
+
+<a href="https://wa.me/7991617570" target="_blank" rel="noopener" class="float-btn whatsapp-float" aria-label="WhatsApp Chat"><i class="fab fa-whatsapp"></i></a>
+<button type="button" class="float-btn chat-float" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" aria-label="Book Service"><i class="fas fa-comment-dots"></i></button>
+
+<script>
+const SETTINGS_KEY = "volt_flow_website_control_v1";
+const CACHE_KEY = "volt_flow_site_content_cache_v1";
+const INSTALL_FEE = 199;
+
+let currentPart = null;
+let partQty = 1;
+let uploadedProducts = [];
+
+const I18N = {
+en: {
+heroTitle: 'Trusted Electrical &amp; Plumbing <span class="highlight">Done Right.</span>',
+heroSub: "We provide reliable, safe, and high-quality electrical and plumbing services for homes and businesses with upfront pricing and guaranteed workmanship.",
+bookBtn: "Get a Free Quote",
+priceBtn: "See Our Services",
+servicesTitle: "Complete Electrical &amp; Plumbing Solutions",
+servicesSub: "From switchboard upgrades and leaky taps to full rewiring and fittings — we handle every job cleanly.",
+pricingTitle: "Transparent Pricing",
+pricingSub: "No hidden charges. Pay for what you see."
+},
+hi: {
+heroTitle: 'बिजली और प्लंबिंग सेवा <span class="highlight">सही दाम, पक्का भरोसा।</span>',
+heroSub: "घर और ऑफिस के लिए भरोसेमंद इलेक्ट्रिकल और प्लंबिंग सेवाएं। तेज़ रिस्पॉन्स और पारदर्शी रेट।",
+bookBtn: "सर्विस बुक करें",
+priceBtn: "सेवाएं देखें",
+servicesTitle: "हमारी इलेक्ट्रिकल और प्लंबिंग सेवाएं",
+servicesSub: "नल लीकेज से लेकर पूरी वायरिंग तक — सब कुछ एक जगह।",
+pricingTitle: "पारदर्शी कीमतें",
+pricingSub: "कोई छिपा शुल्क नहीं। जो दिखे वही दें।"
+},
+kn: {
+heroTitle: 'ವಿದ್ಯುತ್ ಮತ್ತು ಪ್ಲಂಬಿಂಗ್ ಸೇವೆ <span class="highlight">ಮೊದಲ ಬಾರಿಯಲ್ಲೇ ನಿಖರ.</span>',
+heroSub: "ನಿಮ್ಮ ಮನೆ ಅಥವಾ ಕಚೇರಿಗೆ ವೇಗದ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ ಎಲೆಕ್ಟ್ರಿಕಲ್ ಹಾಗೂ ಪ್ಲಂಬಿಂಗ್ ಸೇವೆ.",
+bookBtn: "ಸೇವೆ ಬುಕ್ ಮಾಡಿ",
+priceBtn: "ಸೇವೆ ನೋಡಿ",
+servicesTitle: "ಸಂಪೂರ್ಣ ಎಲೆಕ್ಟ್ರಿಕಲ್ ಮತ್ತು ಪ್ಲಂಬಿಂಗ್ ಸೇವೆಗಳು",
+servicesSub: "ಸಣ್ಣ ಸೋರಿಕೆಯಿಂದ ಪೂರ್ಣ ವೈರಿಂಗ್ ವರೆಗೆ ಎಲ್ಲವೂ ಲಭ್ಯ.",
+pricingTitle: "ಪಾರದರ್ಶಕ ದರಗಳು",
+pricingSub: "ಯಾವುದೇ ಗುಪ್ತ ಶುಲ್ಕವಿಲ್ಲ."
+}
+};
+
+function toast(msg) {
+const el = document.createElement("div");
+el.textContent = msg;
+el.style.cssText = "position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#0b3b5c;color:#fff;padding:12px 24px;border-radius:40px;font-weight:600;z-index:2000;box-shadow:0 10px 25px rgba(0,0,0,.25)";
+document.body.appendChild(el);
+setTimeout(() => el.remove(), 2600);
+}
+
+function escapeHTML(val) {
+return String(val ?? "").replace(/[&<>"']/g, c => ({
+"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+})[c]);
+}
+
+function safeUrl(u) {
+if (!u) return "";
+try {
+const parsed = new URL(u, window.location.origin);
+return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+} catch {
+return "";
+}
+}
+
+function formatINR(num) {
+return "₹" + Number(num || 0).toLocaleString("en-IN");
+}
+
+function toggleMobileMenu() {
+const nav = document.getElementById("navLinks");
+const btn = document.getElementById("menuToggle");
+const open = nav.classList.toggle("mobile-open");
+btn.setAttribute("aria-expanded", String(open));
+}
+
+function setLang(lang, btn) {
+document.querySelectorAll(".lang-toggle button").forEach(b => b.classList.remove("active"));
+if (btn) btn.classList.add("active");
+const dict = I18N[lang] || I18N.en;
+document.querySelectorAll("[data-i18n]").forEach(el => {
+const key = el.getAttribute("data-i18n");
+if (dict[key]) el.innerHTML = dict[key];
+});
+}
+
+function moveSlider(slider) {
+const wrap = slider.closest(".ba-container");
+const afterImg = wrap.querySelector(".after");
+const divider = wrap.querySelector(".ba-divider");
+const pct = Number(slider.value || 50);
+afterImg.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+divider.style.left = `${pct}%`;
+}
+
+function getControlSettings() {
+try {
+return JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+} catch {
+return {};
+}
+}
+
+function applyWebsiteControl() {
+const cfg = getControlSettings();
+const banner = document.getElementById("offerBanner");
+if (cfg.bannerVisible === false && banner) banner.style.display = "none";
+if (cfg.bannerText) document.getElementById("bannerOfferText").textContent = cfg.bannerText;
+if (cfg.promoCode) document.getElementById("bannerPromoCode").textContent = cfg.promoCode;
+if (cfg.referralCode) document.getElementById("displayReferralCode").textContent = cfg.referralCode;
+if (cfg.electricianFee !== undefined) document.getElementById("priceElectrician").textContent = formatINR(cfg.electricianFee);
+if (cfg.plumberFee !== undefined) document.getElementById("pricePlumber").textContent = formatINR(cfg.plumberFee);
+
+const availEl = document.getElementById("availabilityText");
+const dotEl = document.getElementById("availDot");
+const mode = cfg.availabilityMode || "auto";
+if (mode === "emergency") {
+availEl.textContent = "24/7 Emergency Mode Active";
+dotEl.style.background = "#f5b041";
+} else if (mode === "busy") {
+availEl.textContent = "High Demand — Slots Filling Fast";
+dotEl.style.background = "#fb7185";
+} else if (mode === "open") {
+availEl.textContent = "Available Now (Same-Day)";
+dotEl.style.background = "#4ade80";
+} else {
+const hr = new Date().getHours();
+availEl.textContent = (hr >= 7 && hr <= 21) ? "Available Now (Same-Day)" : "24/7 Emergency Support";
+dotEl.style.background = "#4ade80";
+}
+
+if (cfg.supportPhone) {
+document.getElementById("contactPhoneText").textContent = cfg.supportPhone;
+document.getElementById("footerPhone").textContent = cfg.supportPhone;
+const telHref = `tel:${cfg.supportPhone.replace(/[^+\d]/g, "")}`;
+document.getElementById("headerCallLink").href = telHref;
+document.getElementById("stripCallLink").href = telHref;
+}
+if (cfg.supportEmail) {
+document.getElementById("contactEmailText").textContent = cfg.supportEmail;
+document.getElementById("footerEmail").textContent = cfg.supportEmail;
+}
+}
+
+function checkArea() {
+const input = document.getElementById("areaInput").value.trim();
+const out = document.getElementById("areaResult");
+const cfg = getControlSettings();
+const allowed = String(cfg.pincodes || "560001, 560002, 560003, 560034, 560095, 560102, 560103, 221001, 221002, 221005, 221010")
+.split(",").map(s => s.trim()).filter(Boolean);
+
+if (!/^\d{6}$/.test(input)) {
+out.className = "area-result no";
+out.textContent = "Please enter a valid 6-digit pincode.";
+return;
+}
+if (allowed.includes(input)) {
+out.className = "area-result ok";
+out.textContent = "Great! We serve pincode " + input + " with same-day slots.";
+} else {
+out.className = "area-result no";
+out.textContent = "Pincode " + input + " is outside standard zone — call us to check emergency dispatch.";
+}
+}
+
+function updateEstimator() {
+const srv = document.getElementById("estService").value;
+const job = document.getElementById("estJob").value;
+const out = document.getElementById("estResult");
+if (!srv || !job) {
+out.textContent = "Estimated cost: —";
+return;
+}
+const base = srv === "plumbing" ? 299 : srv === "both" ? 549 : 349;
+const mult = job === "small" ? 1 : job === "medium" ? 2.2 : 4.5;
+const low = Math.round(base * mult);
+const high = Math.round(low * 1.35);
+out.textContent = `Estimated cost: ${formatINR(low)} – ${formatINR(high)}`;
+}
+document.getElementById("estService").addEventListener("change", updateEstimator);
+document.getElementById("estJob").addEventListener("change", updateEstimator);
+
+function copyReferralCode() {
+const code = document.getElementById("displayReferralCode").textContent.trim();
+navigator.clipboard?.writeText(code).catch(() => {});
+toast("Copied referral code: " + code);
+}
+
+function filterProducts(category, btn) {
+document.querySelectorAll(".product-tabs button").forEach(b => b.classList.remove("active"));
+if (btn) btn.classList.add("active");
+
+document.querySelectorAll("#productGrid .product-card").forEach(card => {
+const match = category === "all" || card.dataset.category === category;
+card.style.display = match ? "" : "none";
+});
+
+document.querySelectorAll("#uploadedProductGrid .product-card").forEach(card => {
+const cat = card.dataset.category || "all";
+const match = category === "all" || cat === category;
+card.style.display = match ? "" : "none";
+});
+}
+
+function stockBadgeMeta(stock) {
+if (stock === "out_of_stock") return { cls: "stock-out", label: "Out of Stock", disabled: true };
+if (stock === "low_stock") return { cls: "stock-low", label: "Low Stock", disabled: false };
+return { cls: "stock-in", label: "In Stock", disabled: false };
+}
+
+function renderUploadedProducts(items) {
+  uploadedProducts = Array.isArray(items) ? items : [];
+  const mainGrid = document.getElementById("productGrid");
+  const extraGrid = document.getElementById("uploadedProductGrid");
+  if (extraGrid) extraGrid.style.display = "none";
+  if (!mainGrid) return;
+
+  mainGrid.querySelectorAll(".uploaded-product-card").forEach(el => el.remove());
+
+  if (!uploadedProducts.length) return;
+
+  const html = uploadedProducts.map((p, idx) => {
+    const imgUrl = safeUrl(p.image);
+    const priceNum = Number(p.price || 0);
+    const skuCode = String(p.sku || "").trim();
+    const meta = stockBadgeMeta(p.stock);
+    const lowerText = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+    const cat = /tap|pipe|plumb|valve|shower|faucet|drain|water|leak/.test(lowerText) ? "plumbing" : "electrical";
+
+    return `
+      <div class="price-card product-card uploaded-product-card" data-category="${cat}">
+        <div>
+          <div class="product-img-wrap uploaded">
+            ${imgUrl
+              ? `<img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(p.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='<span style=\\'color:#64748b;font-size:.85rem\\'>Image unavailable</span>'">`
+              : `<span style="color:#64748b;font-size:.85rem">No Image</span>`}
+          </div>
+          <div class="product-meta-row">
+            <span class="product-tag ${cat === "plumbing" ? "plumbing" : ""}">${cat === "plumbing" ? "Plumbing" : "Electrical"}</span>
+            <span class="stock-pill ${meta.cls}">${escapeHTML(meta.label)}</span>
+          </div>
+          ${skuCode ? `<div class="product-sku-badge">SKU: ${escapeHTML(skuCode)}</div>` : ""}
+          <h3>${escapeHTML(p.name)}</h3>
+          <div class="price">${formatINR(priceNum)} <small>/ item</small></div>
+          <p class="note">${escapeHTML(p.description || "Genuine item supplied by Volt & Flow.")}</p>
+        </div>
+        <button type="button" class="btn btn-sm" ${meta.disabled ? "disabled" : ""} onclick="openUploadedProduct(${idx})">
+          <i class="fas fa-cart-plus"></i> ${meta.disabled ? "Out of Stock" : "Book with Part"}
+        </button>
+      </div>
+    `;
+  }).join("");
+
+  mainGrid.insertAdjacentHTML("beforeend", html);
+}
+
+function openUploadedProduct(index) {
+const p = uploadedProducts[index];
+if (!p || p.stock === "out_of_stock") return;
+const lowerText = `${p.name || ""} ${p.description || ""}`.toLowerCase();
+const serviceType = /tap|pipe|plumb|valve|shower|faucet|drain|water|leak/.test(lowerText) ? "plumbing" : "electrical";
+
+openPartBooking({
+name: p.name || "Spare Part",
+sku: p.sku || "",
+price: Number(p.price || 0),
+unit: "item",
+service: serviceType,
+desc: p.description || "",
+img: safeUrl(p.image)
+});
+}
+
+function updatePartBill() {
+if (!currentPart) return 0;
+const unitPrice = Number(currentPart.price || 0);
+const partsTotal = unitPrice * partQty;
+const installTotal = document.getElementById("includeInstall").checked ? INSTALL_FEE : 0;
+const grandTotal = partsTotal + installTotal;
+
+document.getElementById("billUnitPrice").textContent = formatINR(unitPrice);
+document.getElementById("billPartsTotal").textContent = formatINR(partsTotal);
+document.getElementById("billInstallFee").textContent = formatINR(installTotal);
+document.getElementById("billGrandTotal").textContent = formatINR(grandTotal);
+return grandTotal;
+}
+
+function changePartQty(delta) {
+partQty = Math.max(1, partQty + delta);
+document.getElementById("partQty").textContent = String(partQty);
+updatePartBill();
+}
+
+function openPartBooking(part) {
+currentPart = {
+name: part.name || "Spare Part",
+sku: part.sku || "",
+price: Number(part.price || 0),
+unit: part.unit || "item",
+service: part.service || "electrical",
+desc: part.desc || "",
+img: safeUrl(part.img)
+};
+partQty = 1;
+document.getElementById("partQty").textContent = "1";
+document.getElementById("includeInstall").checked = true;
+
+const imgEl = document.getElementById("partImg");
+if (currentPart.img) {
+imgEl.src = currentPart.img;
+imgEl.style.display = "block";
+} else {
+imgEl.removeAttribute("src");
+imgEl.style.display = "none";
+}
+
+const tagEl = document.getElementById("partCategoryTag");
+const isPlumbing = currentPart.service === "plumbing";
+tagEl.textContent = isPlumbing ? "Plumbing" : "Electrical";
+tagEl.className = isPlumbing ? "product-tag plumbing" : "product-tag";
+
+document.getElementById("partSkuBadge").textContent = currentPart.sku ? `SKU: ${currentPart.sku}` : "SKU: STANDARD";
+document.getElementById("partName").textContent = currentPart.name;
+document.getElementById("partDesc").textContent = currentPart.desc;
+document.getElementById("partFormMessage").textContent = "";
+document.getElementById("partFormMessage").className = "form-message";
+
+updatePartBill();
+document.getElementById("partBookingOverlay").classList.add("open");
+}
+
+function closePartBooking() {
+document.getElementById("partBookingOverlay").classList.remove("open");
+}
+
+document.getElementById("partBookingOverlay").addEventListener("click", e => {
+if (e.target.id === "partBookingOverlay") closePartBooking();
+});
+
+applyWebsiteControl();
+</script>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const CACHE_KEY = "volt_flow_site_content_cache_v1";
+
+function readCachedContent() {
+try {
+return JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+} catch {
+return {};
+}
+}
+
+function writeCachedContent(key, value) {
+try {
+const existing = readCachedContent();
+existing[key] = value;
+localStorage.setItem(CACHE_KEY, JSON.stringify(existing));
+} catch {}
+}
+
+function applySiteContent(key, val) {
+if (!val || typeof val !== "object") return;
+
+if (key === "homepage") {
+if (val.site_name) {
+document.getElementById("headerSiteName").textContent = val.site_name;
+document.title = `${val.site_name} | Electricity & Plumbing Services`;
+}
+if (val.hero_title) document.getElementById("heroTitleEl").textContent = val.hero_title;
+if (val.hero_description) document.getElementById("heroDescEl").textContent = val.hero_description;
+if (val.hero_button) {
+const span = document.querySelector("#heroBookBtn span");
+if (span) span.textContent = val.hero_button;
+}
+if (val.hero_image && safeUrl(val.hero_image)) {
+document.getElementById("heroSection").style.backgroundImage =
+`linear-gradient(105deg,rgba(10,17,28,.92) 0%,rgba(11,59,92,.82) 55%,rgba(10,17,28,.65) 100%),url("${safeUrl(val.hero_image)}")`;
+}
+if (/^#[0-9a-fA-F]{6}$/.test(val.background_color || "")) {
+document.body.style.backgroundColor = val.background_color;
+}
+
+if (/^#[0-9a-fA-F]{6}$/.test(val.text_color || "")) {
+document.body.style.color = val.text_color;
+}
+}
+
+if (key === "about") {
+const box = document.getElementById("aboutSection");
+if (val.title || val.description) {
+if (val.title) document.getElementById("aboutTitleEl").textContent = val.title;
+if (val.description) document.getElementById("aboutDescEl").textContent = val.description;
+box.style.display = "block";
+}
+}
+
+if (key === "contact") {
+if (val.phone) {
+document.getElementById("contactPhoneText").textContent = val.phone;
+document.getElementById("footerPhone").textContent = val.phone;
+const telHref = `tel:${val.phone.replace(/[^+\d]/g, "")}`;
+document.getElementById("headerCallLink").href = telHref;
+document.getElementById("stripCallLink").href = telHref;
+}
+if (val.email) {
+document.getElementById("contactEmailText").textContent = val.email;
+document.getElementById("footerEmail").textContent = val.email;
+}
+if (val.address) {
+document.getElementById("contactAddressText").textContent = val.address;
+document.getElementById("footerAddress").textContent = val.address;
+}
+}
+
+if (key === "services") {
+const grid = document.getElementById("customServicesGrid");
+const items = Array.isArray(val.items) ? val.items : [];
+if (items.length) {
+grid.innerHTML = items.map(s => `
+<div class="service-card">
+${safeUrl(s.image) ? `<img src="${escapeHTML(safeUrl(s.image))}" alt="${escapeHTML(s.name)}" class="custom-service-img" onerror="this.style.display='none'">` : ""}
+<h3>${escapeHTML(s.name)}</h3>
+<p style="color:var(--text-muted)">${escapeHTML(s.description || "")}</p>
+<div class="custom-service-price">${formatINR(s.price || 0)}</div>
+</div>
+`).join("");
+grid.style.display = "grid";
+}
+}
+
+if (key === "products") {
+renderUploadedProducts(Array.isArray(val.items) ? val.items : []);
+}
+
+if (key === "visibility") {
+if (val.hero === false) document.getElementById("heroSection").style.display = "none";
+if (val.about === false) document.getElementById("about-wrapper").style.display = "none";
+if (val.services === false) document.getElementById("services").style.display = "none";
+if (val.contact === false) document.getElementById("contact").style.display = "none";
+}
+}
+
+async function syncSiteContent() {
+const cached = readCachedContent();
+Object.entries(cached).forEach(([k, v]) => applySiteContent(k, v));
+
+const { data, error } = await supabase
+.from("site_content")
+.select("content_key, content_value");
+
+if (error) {
+console.warn("site_content sync warning:", error.message);
+return;
+}
+
+(data || []).forEach(row => {
+if (!row?.content_key) return;
+writeCachedContent(row.content_key, row.content_value);
+applySiteContent(row.content_key, row.content_value);
+});
+}
+
+async function getCustomerId() {
+try {
+const { data } = await supabase.auth.getUser();
+return data?.user?.id || null;
+} catch {
+return null;
+}
+}
+
+document.getElementById("bookingForm").addEventListener("submit", async e => {
+e.preventDefault();
+const btn = document.getElementById("bookingSubmitBtn");
+const msgEl = document.getElementById("formMessage");
+msgEl.textContent = "";
+msgEl.className = "form-message";
+
+const name = document.getElementById("name").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const service = document.getElementById("service").value;
+const date = document.getElementById("date").value || null;
+const time = document.getElementById("time").value;
+const notes = document.getElementById("message").value.trim();
+
+if (!name || !phone) {
+msgEl.textContent = "Please enter your name and phone number.";
+msgEl.className = "form-message error";
+return;
+}
+
+btn.disabled = true;
+btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+
+try {
+const bookingCode = "B" + Date.now().toString().slice(-8);
+const customerId = await getCustomerId();
+const cfg = getControlSettings();
+const baseFee = service === "plumbing"
+? Number(cfg.plumberFee ?? 299)
+: service === "both"
+? Number(cfg.electricianFee ?? 349) + Number(cfg.plumberFee ?? 299)
+: Number(cfg.electricianFee ?? 349);
+
+const { error } = await supabase
+.from("bookings")
+.insert([{
+booking_code: bookingCode,
+customer_id: customerId,
+name,
+phone,
+service,
+preferred_date: date,
+preferred_time: time,
+message: [notes, time ? `Slot: ${time}` : ""].filter(Boolean).join(" | ") || null,
+status: "pending",
+amount: baseFee
+}]);
+
+if (error) throw error;
+
+e.target.reset();
+msgEl.textContent = `Booking confirmed! Reference ID: ${bookingCode}`;
+msgEl.className = "form-message success";
+toast("Booking confirmed (" + bookingCode + ")");
+} catch (err) {
+msgEl.textContent = "Could not submit booking: " + err.message;
+msgEl.className = "form-message error";
+} finally {
+btn.disabled = false;
+btn.innerHTML = '<i class="fas fa-check"></i> Confirm Booking';
+}
+});
+
+document.getElementById("partBookingForm").addEventListener("submit", async e => {
+e.preventDefault();
+if (!currentPart) return;
+
+const btn = document.getElementById("partSubmitBtn");
+const msgEl = document.getElementById("partFormMessage");
+msgEl.textContent = "";
+msgEl.className = "form-message";
+
+const name = document.getElementById("partCustomerName").value.trim();
+const phone = document.getElementById("partCustomerPhone").value.trim();
+const date = document.getElementById("partDate").value || null;
+const time = document.getElementById("partTime").value;
+const address = document.getElementById("partAddress").value.trim();
+
+if (!name || !phone || !address) {
+msgEl.textContent = "Please fill your name, phone number, and address.";
+msgEl.className = "form-message error";
+return;
+}
+
+btn.disabled = true;
+btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Placing Order...';
+
+try {
+const bookingCode = "P" + Date.now().toString().slice(-8);
+const customerId = await getCustomerId();
+const totalAmount = updatePartBill();
+const withInstall = document.getElementById("includeInstall").checked;
+const skuCode = currentPart.sku || ("SKU-" + bookingCode);
+const summary = `[PART BOOKING] ${currentPart.name} (SKU: ${skuCode}) x ${partQty} @ ${formatINR(currentPart.price)} | Install: ${withInstall ? "Yes (" + formatINR(INSTALL_FEE) + ")" : "No"} | Slot: ${time} | Address: ${address}`;
+
+const { error } = await supabase
+.from("bookings")
+.insert([{
+booking_code: bookingCode,
+customer_id: customerId,
+name,
+phone,
+service: currentPart.service,
+sku: skuCode,
+unit_price: Number(currentPart.price || 0),
+item_image: currentPart.img || null,
+preferred_date: date,
+preferred_time: time,
+message: summary,
+status: "pending",
+amount: totalAmount
+}]);
+
+if (error) throw error;
+
+e.target.reset();
+msgEl.textContent = `Part order placed! Order ID: ${bookingCode} (SKU: ${skuCode})`;
+msgEl.className = "form-message success";
+toast("Part order placed (" + bookingCode + ")");
+} catch (err) {
+msgEl.textContent = "Could not place order: " + err.message;
+msgEl.className = "form-message error";
+} finally {
+btn.disabled = false;
+btn.innerHTML = '<i class="fas fa-check-circle"></i> Place Part Order';
+}
+});
+
+await syncSiteContent();
+</script>
+
+</body>
+</html>

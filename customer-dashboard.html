@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard | Volt & Flow</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f5f7fb;
+      color: #172033;
+      font-family: Arial, sans-serif;
+    }
+
+    .dashboard {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      color: #172033;
+    }
+
+    .logo span { color: #e69b27; }
+
+    .welcome {
+      background: #172033;
+      color: white;
+      padding: 28px;
+      border-radius: 16px;
+      margin-bottom: 25px;
+    }
+
+    .welcome h1 {
+      margin: 0 0 10px;
+      font-size: 27px;
+    }
+
+    .welcome p {
+      margin: 0;
+      color: #d5dbea;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat, .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.05);
+    }
+
+    .stat small { color: #667085; }
+
+    .stat h2 {
+      margin: 10px 0 0;
+      font-size: 27px;
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button, .action-link {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: #e69b27;
+      color: #172033;
+    }
+
+    .secondary {
+      background: #edf0f5;
+      color: #172033;
+    }
+
+    .logout {
+      background: #dc3545;
+      color: white;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f5;
+      font-size: 14px;
+    }
+
+    th {
+      color: #667085;
+      background: #fafbfc;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff2d9;
+      color: #946200;
+    }
+
+    .status.completed {
+      background: #dff7e8;
+      color: #16743a;
+    }
+
+    .status.in-progress {
+      background: #e4efff;
+      color: #2459a6;
+    }
+
+    .message {
+      padding: 15px;
+      border-radius: 9px;
+      background: #f1f4f8;
+      color: #526078;
+      margin-top: 12px;
+    }
+
+    .error { color: #c62828; }
+
+    @media(max-width: 650px) {
+      .dashboard { margin: 10px auto; padding: 14px; }
+      .stats { grid-template-columns: 1fr; }
+      .welcome h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="dashboard">
+
+    <header class="topbar">
+      <div class="logo">Volt <span>& Flow</span></div>
+
+      <div class="actions">
+        <a class="action-link secondary" href="index.html">Home</a>
+        <button class="logout" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h1>Customer Dashboard</h1>
+      <p>Welcome, <strong id="customerEmail">Loading...</strong></p>
+    </section>
+
+    <section class="stats">
+      <div class="stat">
+        <small>Total Bookings</small>
+        <h2 id="totalBookings">0</h2>
+      </div>
+
+      <div class="stat">
+        <small>Pending</small>
+        <h2 id="pendingBookings">0</h2>
+      </div>
+
+      <div class="stat">
+        <small>Completed</small>
+        <h2 id="completedBookings">0</h2>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-bottom:25px;">
+      <h2>Quick Actions</h2>
+      <div class="actions">
+        <a href="index.html#booking" class="action-link primary">
+          Book New Service
+        </a>
+
+        <a href="booking-tracking.html" class="action-link secondary">
+          Track Booking
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>My Booking History</h2>
+      <div id="bookingMessage" class="message">Loading your bookings...</div>
+
+      <div class="table-wrap" id="tableWrap" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingList"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const emailElement = document.getElementById("customerEmail");
+    const messageElement = document.getElementById("bookingMessage");
+    const tableWrap = document.getElementById("tableWrap");
+    const bookingList = document.getElementById("bookingList");
+
+    let currentUser = null;
+
+    function safe(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function statusClass(status) {
+      const value = String(status || "").toLowerCase();
+
+      if (value === "completed") return "completed";
+      if (value === "in progress" || value === "in-progress") {
+        return "in-progress";
+      }
+
+      return "";
+    }
+
+    async function loadDashboard() {
+      const { data: authData, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError || !authData.user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      currentUser = authData.user;
+      emailElement.textContent =
+        currentUser.email || "Customer";
+
+      await loadBookings();
+    }
+
+    async function loadBookings() {
+      messageElement.textContent = "Loading your bookings...";
+      messageElement.classList.remove("error");
+
+      const { data, error } = await supabase
+        .from("bookings")
+        .select(`
+          booking_code,
+          service,
+          preferred_date,
+          preferred_time,
+          status,
+          amount
+        `)
+        .eq("customer_id", currentUser.id);
+
+      if (error) {
+        console.error("Booking load error:", error);
+        messageElement.textContent =
+          "Bookings load nahi ho paayi: " + error.message;
+        messageElement.classList.add("error");
+        return;
+      }
+
+      const bookings = data || [];
+
+      document.getElementById("totalBookings").textContent =
+        bookings.length;
+
+      document.getElementById("pendingBookings").textContent =
+        bookings.filter(b =>
+          String(b.status || "").toLowerCase() === "pending"
+        ).length;
+
+      document.getElementById("completedBookings").textContent =
+        bookings.filter(b =>
+          String(b.status || "").toLowerCase() === "completed"
+        ).length;
+
+      if (bookings.length === 0) {
+        tableWrap.style.display = "none";
+        messageElement.style.display = "block";
+        messageElement.textContent =
+          "Abhi aapki koi booking nahi hai. New service booking karein.";
+        return;
+      }
+
+      bookingList.innerHTML = bookings.map(booking => `
+        <tr>
+          <td><strong>${safe(booking.booking_code)}</strong></td>
+          <td>${safe(booking.service)}</td>
+          <td>${safe(booking.preferred_date)}</td>
+          <td>${safe(booking.preferred_time)}</td>
+          <td>₹${safe(booking.amount ?? 0)}</td>
+          <td>
+            <span class="status ${statusClass(booking.status)}">
+              ${safe(booking.status || "Pending")}
+            </span>
+          </td>
+          <td>
+            <a href="booking-tracking.html"
+               class="action-link secondary">
+              Track
+            </a>
+          </td>
+        </tr>
+      `).join("");
+
+      messageElement.style.display = "none";
+      tableWrap.style.display = "block";
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        alert("Logout failed: " + error.message);
+        return;
+      }
+
+      window.location.href = "login.html";
+    });
+
+    loadDashboard().catch(error => {
+      console.error(error);
+      messageElement.textContent =
+        "Dashboard error: " + error.message;
+      messageElement.classList.add("error");
+    });
+  </script>
+
+</body>
+</html>

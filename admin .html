@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | Volt &amp; Flow</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',Roboto,sans-serif}
+:root{
+--primary:#0b3b5c;--primary-light:#1e5a7f;--accent:#f5b041;--accent-dark:#e09e2e;
+--gray-bg:#f8fafc;--text-dark:#1e293b;--text-muted:#475569;
+--shadow:0 10px 25px -5px rgba(0,0,0,.05),0 8px 10px -6px rgba(0,0,0,.02);
+--radius:16px;--radius-sm:12px;--danger:#dc2626;--success:#0f7b4b
+}
+body{background:#f3f5fc;color:#111c33;line-height:1.6;padding-left:280px}
+.container{max-width:none;padding:0 28px}
+header{background:#eef1fb;color:#172033;padding:13px 0;box-shadow:0 2px 12px rgba(20,35,70,.07);position:sticky;top:0;z-index:100}
+header .logo{display:none}
+.nav-container{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px}
+.call-btn{background:#172033;color:#fff;padding:10px 20px;border-radius:40px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:.2s;font-size:.88rem}
+.call-btn:hover{background:#0b3b5c}
+.dashboard-wrap{padding:26px 0 40px;min-height:70vh}
+.dash-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:24px}
+.dash-header h1{font-size:2.1rem;color:#111c33;display:flex;align-items:center;gap:10px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#0a1e2b;font-weight:600;padding:12px 26px;border-radius:60px;border:none;cursor:pointer;transition:.2s;box-shadow:0 4px 12px rgba(245,176,65,.3);font-size:.95rem}
+.btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-sm{padding:8px 14px;font-size:.82rem;border-radius:30px}
+.btn-wa{background:#16a34a;color:#fff;box-shadow:none}
+.btn-wa:hover{background:#15803d}
+.btn-inv{background:#0b3b5c;color:#fff;box-shadow:none}
+.btn-inv:hover{background:#1e5a7f}
+.admin-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:4px}
+.admin-tab-btn{padding:11px 18px;border-radius:10px;border:1px solid #cbd5e1;background:white;color:var(--text-dark);font-weight:600;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.admin-tab-btn.active{background:#f39808;color:white;border-color:#f39808}
+.admin-section{display:none}
+.admin-section.active{display:block}
+.admin-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.admin-stat-card{background:white;border-radius:14px;padding:20px;border:1px solid #e2e7f0;border-left:4px solid #3186e8;box-shadow:0 4px 16px rgba(20,35,70,.05)}
+.admin-stat-card:nth-child(2){border-left-color:#25b889}
+.admin-stat-card:nth-child(3){border-left-color:#713be5}
+.admin-stat-card:nth-child(4){border-left-color:#f3a000}
+.admin-stat-card:nth-child(5){border-left-color:#0b3b5c}
+.admin-stat-card h4{color:#35415a;font-size:.85rem;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.admin-stat-card .num{font-size:1.85rem;font-weight:800;color:#101a30}
+.admin-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.admin-toolbar .filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:8px 18px;border-radius:30px;border:1px solid #cbd5e1;background:white;cursor:pointer;font-weight:500;font-size:.85rem;transition:.15s}
+.filter-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.admin-search{padding:10px 16px;border-radius:30px;border:1px solid #cbd5e1;font-size:.9rem;min-width:240px;background:white}
+.admin-search:focus{outline:none;border-color:var(--accent)}
+.dash-table{width:100%;border-collapse:collapse;background:white;border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.dash-table th{background:#17243b;color:white;text-align:left;padding:14px 14px;font-weight:600;font-size:.85rem;white-space:nowrap}
+.dash-table td{padding:14px 14px;border-bottom:1px solid #e2e8f0;font-size:.9rem;vertical-align:top}
+.dash-table tr:last-child td{border-bottom:none}
+.dash-table tr:hover{background:var(--gray-bg)}
+.item-preview-row{display:flex;align-items:flex-start;gap:10px}
+.order-thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid #e2e8f0;background:#f1f5f9;flex-shrink:0}
+.sku-badge{display:inline-block;background:#e2e8f0;color:#0f172a;font-family:monospace;font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:6px;margin-top:4px}
+.tech-badge{display:inline-block;background:#e0f2fe;color:#075985;font-size:.76rem;font-weight:600;padding:3px 8px;border-radius:8px;margin-top:4px}
+.sub-price{display:block;font-size:.78rem;color:var(--text-muted);margin-top:2px}
+.booking-note{display:block;font-size:.8rem;color:var(--text-muted);margin-top:4px;max-width:240px;overflow-wrap:anywhere}
+.part-pill{display:inline-block;background:#fef3c7;color:#92400e;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:12px;margin-left:6px;text-transform:uppercase}
+.status-select{padding:5px 10px;border-radius:20px;border:1px solid #cbd5e1;font-size:.8rem;font-weight:600;background:#f8fafc;color:var(--text-dark);cursor:pointer;margin-top:6px;display:block}
+.status-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.status-pending{background:#fef3c7;color:#92400e}
+.status-completed{background:#d1fae5;color:#065f46}
+.status-inprogress{background:#dbeafe;color:#1e40af}
+.status-cancelled{background:#fee2e2;color:#991b1b}
+.action-stack{display:flex;gap:5px;flex-wrap:wrap}
+
+.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.control-card{background:white;border-radius:14px;padding:26px;box-shadow:var(--shadow);border:1px solid #e2e8f0;scroll-margin-top:90px}
+.control-card h3{color:var(--primary);font-size:1.2rem;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:600;margin-bottom:6px;font-size:.9rem;color:var(--text-dark)}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:var(--radius-sm);font-size:.95rem;background:var(--gray-bg)}
+.form-group textarea{min-height:80px;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+.upload-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.upload-status{font-size:.8rem;color:var(--text-muted)}
+.modal-img-preview{width:84px;height:66px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1;margin-top:8px;display:none;background:#f8fafc}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--gray-bg);padding:12px 14px;border-radius:var(--radius-sm);border:1px solid #e2e8f0;margin-bottom:16px;cursor:pointer}
+.toggle-row input{width:18px;height:18px;accent-color:var(--primary)}
+.control-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:white;border-radius:var(--radius);padding:28px;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.modal-box h3{color:var(--primary);margin-bottom:16px}
+.modal-box .modal-actions{display:flex;gap:12px;justify-content:flex-end;margin-top:24px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--primary);color:white;padding:14px 28px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:.3s;font-weight:500;max-width:90%;text-align:center;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{background:#071e2c;color:rgba(255,255,255,.7);padding:32px 0;text-align:center;font-size:.92rem}
+#loadingMessage{text-align:center;padding:30px;color:var(--text-muted)}
+
+.vf-sidebar{position:fixed;inset:0 auto 0 0;width:280px;background:#101f36;color:#fff;z-index:500;display:flex;flex-direction:column;padding:24px 14px 16px;box-shadow:5px 0 22px rgba(10,20,40,.12)}
+.vf-brand{display:flex;align-items:center;gap:12px;padding:4px 10px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.vf-brand>i{font-size:38px;color:#ffab08}
+.vf-brand strong{font-size:20px;white-space:nowrap}
+.vf-brand strong span{color:#ffab08}
+.vf-brand small{display:block;color:#c8d1df;font-size:12px;letter-spacing:.3px}
+.vf-side-nav{display:grid;gap:6px;margin-top:20px}
+.vf-side-nav button,.vf-side-nav a{width:100%;border:0;background:transparent;color:#e8edf6;padding:12px 14px;border-radius:10px;text-align:left;font-size:14.5px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s;text-decoration:none}
+.vf-side-nav button i,.vf-side-nav a i{width:20px;font-size:16px}
+.vf-side-nav button:hover,.vf-side-nav a:hover{background:rgba(255,255,255,.09)}
+.vf-side-nav button.active{background:#f39808;color:#fff;font-weight:700;box-shadow:0 5px 14px rgba(243,152,8,.22)}
+.vf-view-site{margin:22px 5px 12px;border:1px solid #aab7ca;color:#fff;text-decoration:none;padding:12px 14px;border-radius:10px;text-align:center;font-weight:600;font-size:.9rem}
+.vf-view-site:hover{background:rgba(255,255,255,.08)}
+.vf-logout{margin-top:auto;background:transparent;border:0;color:#fff;text-align:left;padding:12px 14px;font-size:14.5px;cursor:pointer;border-radius:10px}
+.vf-logout:hover{background:rgba(255,255,255,.08)}
+.vf-logout i{margin-right:10px}
+.vf-side-foot{border-top:1px solid rgba(255,255,255,.12);padding:12px 8px 0;color:#d9e1ed;font-size:12px}
+.vf-side-foot small{color:#9eacc0}
+.mobile-quick-links{display:none;gap:8px;align-items:center}
+
+@media(max-width:1100px){
+.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:850px){
+body{padding-left:0}
+.vf-sidebar{position:relative;width:100%;height:auto;padding:12px}
+.vf-brand{padding-bottom:12px}
+.vf-side-nav{display:flex;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.vf-side-nav button,.vf-side-nav a{min-width:max-content;width:auto}
+.vf-view-site,.vf-logout,.vf-side-foot{display:none}
+.mobile-quick-links{display:flex}
+header{position:relative}
+.container{padding-left:14px;padding-right:14px}
+}
+@media(max-width:600px){
+.dash-header h1{font-size:1.5rem}
+.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.modal-box{padding:22px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="vf-sidebar">
+  <div class="vf-brand">
+    <i class="fas fa-bolt"></i>
+    <div><strong>Volt <span>&amp; Flow</span></strong><small>Powering Your Future</small></div>
+  </div>
+  <nav class="vf-side-nav" aria-label="Admin navigation">
+    <button class="active" type="button" data-go="bookings" data-target="section-bookings"><i class="fas fa-house"></i> Dashboard</button>
+    <a href="website-editor.html"><i class="fas fa-pen-to-square"></i> Full Website &amp; Products Editor</a>
+    <button type="button" data-go="bookings" data-target="editModal"><i class="fas fa-images"></i> Order Image Upload</button>
+    <button type="button" data-go="website" data-target="card-pricing"><i class="fas fa-screwdriver-wrench"></i> Call-Out Pricing</button>
+    <button type="button" data-go="bookings" data-target="section-bookings"><i class="fas fa-calendar-check"></i> Bookings &amp; Techs</button>
+    <button type="button" data-go="website" data-target="card-contact"><i class="fas fa-address-card"></i> Contact &amp; Pincodes</button>
+  </nav>
+  <a class="vf-view-site" href="index.html" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square"></i> View Website</a>
+  <button class="vf-logout" type="button" onclick="logout()"><i class="fas fa-right-from-bracket"></i> Logout</button>
+  <div class="vf-side-foot">Volt &amp; Flow Admin<br><small>Real-Time Supabase Sync</small></div>
+</aside>
+
+<header>
+<div class="container nav-container">
+<div class="logo" onclick="window.location.href='index.html'">
+<i class="fas fa-bolt"></i>
+<span>Volt &amp; Flow <span style="font-size:.9rem;opacity:.7">Admin</span></span>
+</div>
+
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span class="live-pill" id="liveBadge"><span class="live-dot"></span> Live Sync</span>
+<span style="color:#172033;font-size:.9rem;font-weight:700">
+<i class="fas fa-user-shield"></i>
+<span id="adminEmail">Checking...</span>
+</span>
+<div class="mobile-quick-links">
+<a href="website-editor.html" class="call-btn" style="background:#f39808;color:#111c33"><i class="fas fa-pen"></i> Editor</a>
+<a href="index.html" class="call-btn" style="background:#e2e8f0;color:#111c33"><i class="fas fa-external-link-alt"></i> Site</a>
+</div>
+<button type="button" class="call-btn" onclick="logout()">
+<i class="fas fa-sign-out-alt"></i> Logout
+</button>
+</div>
+</div>
+</header>
+
+<main class="container dashboard-wrap">
+
+<div class="dash-header">
+<h1><i class="fas fa-sliders-h"></i> Dashboard</h1>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<a href="website-editor.html" class="btn btn-sm" style="background:#0b3b5c;color:#fff;text-decoration:none;box-shadow:none"><i class="fas fa-box-open"></i> Manage Products</a>
+<button type="button" class="btn btn-sm" onclick="loadBookings()"><i class="fas fa-sync-alt"></i> Refresh</button>
+<button type="button" class="btn btn-sm" onclick="exportBookings()"><i class="fas fa-download"></i> Export CSV</button>
+<button type="button" class="btn btn-sm" onclick="openAddBooking()"><i class="fas fa-plus"></i> New Booking</button>
+</div>
+</div>
+
+<div class="admin-tabs" role="tablist">
+<button type="button" class="admin-tab-btn active" id="tabBtnBookings" data-tab="bookings" onclick="switchAdminTab('bookings',this)"><i class="fas fa-clipboard-list"></i> Bookings &amp; Part Orders</button>
+<button type="button" class="admin-tab-btn" id="tabBtnWebsite" data-tab="website" onclick="switchAdminTab('website',this)"><i class="fas fa-globe"></i> Quick Website Control</button>
+</div>
+
+<!-- TAB 1: BOOKINGS & PART ORDERS -->
+<section class="admin-section active" id="section-bookings">
+<div class="admin-stats">
+<div class="admin-stat-card"><h4><i class="fas fa-clipboard-list"></i> Total Orders</h4><div class="num" id="statTotal">0</div></div>
+<div class="admin-stat-card"><h4><i class="fas fa-hourglass-half"></i> Pending</h4><div class="num" id="statPending">0</div></div>
+<div class="admin-stat-card"><h4><i class="fas fa-spinner"></i> In Progress</h4><div class="num" id="statInProgress">0</div></div>
+<div class="admin-stat-card"><h4><i class="fas fa-check-circle"></i> Completed</h4><div class="num" id="statCompleted">0</div></div>
+<div class="admin-stat-card"><h4><i class="fas fa-rupee-sign"></i> Revenue</h4><div class="num" id="statRevenue">₹0</div></div>
+</div>
+
+<div class="admin-toolbar">
+<div class="filters">
+<button type="button" class="filter-btn active" data-filter="all" onclick="filterBookings('all',this)">All</button>
+<button type="button" class="filter-btn" data-filter="pending" onclick="filterBookings('pending',this)">Pending</button>
+<button type="button" class="filter-btn" data-filter="inprogress" onclick="filterBookings('inprogress',this)">In Progress</button>
+<button type="button" class="filter-btn" data-filter="completed" onclick="filterBookings('completed',this)">Completed</button>
+<button type="button" class="filter-btn" data-filter="cancelled" onclick="filterBookings('cancelled',this)">Cancelled</button>
+<button type="button" class="filter-btn" data-filter="parts" onclick="filterBookings('parts',this)">Part Orders</button>
+</div>
+<input type="search" class="admin-search" id="adminSearch" placeholder="Search SKU, technician, name, phone, ID..." oninput="renderAdminTable()">
+</div>
+
+<div style="overflow-x:auto">
+<table class="dash-table">
+<thead>
+<tr>
+<th>Job ID &amp; SKU</th><th>Customer</th><th>Service, Image &amp; Technician</th><th>Date</th><th>Status</th><th>Price &amp; Total</th><th>Actions</th>
+</tr>
+</thead>
+<tbody id="adminBookingsBody">
+<tr><td colspan="7" id="loadingMessage">Loading bookings...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- TAB 2: WEBSITE FULL CONTROL -->
+<section class="admin-section" id="section-website">
+<div class="control-grid">
+
+<div class="control-card" id="card-banner">
+<h3><i class="fas fa-bullhorn" style="color:var(--accent-dark)"></i> Offer Banner &amp; Promo</h3>
+<label class="toggle-row">
+<span><strong>Show Top Offer Banner</strong></span>
+<input type="checkbox" id="cfgBannerVisible">
+</label>
+<div class="form-group">
+<label for="cfgBannerText">Banner Offer Text</label>
+<input type="text" id="cfgBannerText" placeholder="Get ₹100 off your first booking!">
+</div>
+<div class="form-group">
+<label for="cfgPromoCode">Active Promo Code</label>
+<input type="text" id="cfgPromoCode" placeholder="FIRST100">
+</div>
+<div class="form-group">
+<label for="cfgReferralCode">Referral Code</label>
+<input type="text" id="cfgReferralCode" placeholder="VOLT200">
+</div>
+</div>
+
+<div class="control-card" id="card-pricing">
+<h3><i class="fas fa-rupee-sign" style="color:var(--accent-dark)"></i> Pricing &amp; Availability</h3>
+<div class="form-group">
+<label for="cfgElectricianFee">Electrician Call-Out Fee (₹)</label>
+<input type="number" id="cfgElectricianFee" min="0" value="349">
+</div>
+<div class="form-group">
+<label for="cfgPlumberFee">Plumber Call-Out Fee (₹)</label>
+<input type="number" id="cfgPlumberFee" min="0" value="299">
+</div>
+<div class="form-group">
+<label for="cfgAvailabilityMode">Live Availability Status</label>
+<select id="cfgAvailabilityMode">
+<option value="auto">Auto (Based on Current Hour)</option>
+<option value="open">Force: Available Now (Same-Day)</option>
+<option value="emergency">Force: 24/7 Emergency Mode</option>
+<option value="busy">Force: High Demand (Book Slot)</option>
+</select>
+</div>
+</div>
+
+<div class="control-card" id="card-contact">
+<h3><i class="fas fa-map-marked-alt" style="color:var(--accent-dark)"></i> Service Area &amp; Contact</h3>
+<div class="form-group">
+<label for="cfgPincodes">Served Pincodes (comma separated)</label>
+<textarea id="cfgPincodes" placeholder="560001, 560002, 560003, 560034, 560095, 560102, 560103, 221001, 221002, 221005, 221010"></textarea>
+</div>
+<div class="form-group">
+<label for="cfgSupportPhone">Support Phone / WhatsApp</label>
+<input type="text" id="cfgSupportPhone" placeholder="+91 12345 67890">
+</div>
+<div class="form-group">
+<label for="cfgSupportEmail">Support Email</label>
+<input type="email" id="cfgSupportEmail" placeholder="hello@voltandflow.in">
+</div>
+</div>
+
+</div>
+
+<div class="control-actions">
+<button type="button" class="btn" onclick="saveWebsiteControl()"><i class="fas fa-check-circle"></i> Save Website Settings</button>
+<button type="button" class="btn" style="background:#e2e8f0;color:var(--text-dark);box-shadow:none" onclick="resetWebsiteControl()"><i class="fas fa-undo"></i> Reset Defaults</button>
+</div>
+</section>
+
+</main>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="editModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box">
+<h3 id="modalTitle"><i class="fas fa-edit"></i> Edit Booking / Order</h3>
+
+<div class="form-group">
+<label for="modalJobId">Job ID</label>
+<input type="text" id="modalJobId" readonly style="background:#f1f5f9">
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-group">
+<label for="modalSku">SKU Code</label>
+<input type="text" id="modalSku" placeholder="e.g. VF-SW-6A16A">
+</div>
+<div class="form-group">
+<label for="modalUnitPrice">Item / Unit Price (₹)</label>
+<input type="number" id="modalUnitPrice" min="0" step="0.01" placeholder="0">
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-group">
+<label for="modalTechName">Assigned Technician</label>
+<input type="text" id="modalTechName" placeholder="e.g. Ramesh Kumar">
+</div>
+<div class="form-group">
+<label for="modalTechPhone">Technician Phone</label>
+<input type="tel" id="modalTechPhone" placeholder="e.g. +91 98765 43210">
+</div>
+</div>
+
+<div class="form-group">
+<label for="modalItemImage">Item Image (Upload File or Paste URL)</label>
+<input type="url" id="modalItemImage" placeholder="https://example.com/item.jpg or upload below">
+<div class="upload-box">
+<input type="file" id="modalImageFile" accept="image/*" style="display:none">
+<button type="button" class="btn btn-sm" id="uploadImageBtn" onclick="document.getElementById('modalImageFile').click()"><i class="fas fa-upload"></i> Upload Image</button>
+<span class="upload-status" id="uploadStatus">JPG, PNG, WEBP up to 5MB</span>
+</div>
+<img id="modalImagePreview" class="modal-img-preview" alt="Item preview">
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-group">
+<label for="modalName">Customer Name</label>
+<input type="text" id="modalName" placeholder="Customer name">
+</div>
+<div class="form-group">
+<label for="modalPhone">Customer Phone</label>
+<input type="text" id="modalPhone" placeholder="Phone number">
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-group">
+<label for="modalService">Service</label>
+<select id="modalService">
+<option value="electrical">Electrical</option>
+<option value="plumbing">Plumbing</option>
+<option value="both">Electrical &amp; Plumbing</option>
+<option value="Switchboard Repair">Switchboard Repair</option>
+<option value="Leak Fix">Leak Fix</option>
+<option value="Fan Installation">Fan Installation</option>
+<option value="Wiring & Rewiring">Wiring &amp; Rewiring</option>
+<option value="Tap Installation">Tap Installation</option>
+<option value="Drain Cleaning">Drain Cleaning</option>
+<option value="Electrical Safety Check">Electrical Safety Check</option>
+<option value="Water Heater Repair">Water Heater Repair</option>
+</select>
+</div>
+<div class="form-group">
+<label for="modalDate">Preferred Date</label>
+<input type="date" id="modalDate">
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="form-group">
+<label for="modalStatus">Status</label>
+<select id="modalStatus">
+<option value="pending">Pending</option>
+<option value="inprogress">In Progress</option>
+<option value="completed">Completed</option>
+<option value="cancelled">Cancelled</option>
+</select>
+</div>
+<div class="form-group">
+<label for="modalAmount">Total Order Amount (₹)</label>
+<input type="number" id="modalAmount" min="0" step="0.01" placeholder="0">
+</div>
+</div>
+
+<div class="form-group">
+<label for="modalMessage">Notes / Part Order Details</label>
+<textarea id="modalMessage" placeholder="Issue description, part order details, or address..."></textarea>
+</div>
+
+<div class="modal-actions">
+<button type="button" class="btn" style="background:#e2e8f0;color:var(--text-dark);box-shadow:none" onclick="closeModal()">Cancel</button>
+<button type="button" class="btn" id="saveButton" onclick="saveBooking()"><i class="fas fa-save"></i> Save Changes</button>
+</div>
+</div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<footer>
+<div class="container">
+<p>© 2026 Volt &amp; Flow — Admin Panel. Real-time order tracking, technician dispatch, WhatsApp alerts &amp; digital invoices.</p>
+</div>
+</footer>
+
+<script type="module">
+import { supabase } from "./supabase-config.js";
+
+const SETTINGS_KEY = "volt_flow_website_control_v1";
+const IMAGE_BUCKET = "order-images";
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+const DEFAULT_SETTINGS = {
+bannerVisible: true,
+bannerText: "Get ₹100 off your first booking!",
+promoCode: "FIRST100",
+referralCode: "VOLT200",
+electricianFee: 349,
+plumberFee: 299,
+availabilityMode: "auto",
+pincodes: "560001, 560002, 560003, 560034, 560095, 560102, 560103, 221001, 221002, 221005, 221010",
+supportPhone: "+91 12345 67890",
+supportEmail: "hello@voltandflow.in"
+};
+
+let bookings = [];
+let currentFilter = "all";
+let editingId = null;
+let modalMode = "edit";
+let adminUser = null;
+let toastTimer = null;
+let realtimeChannel = null;
+
+const $ = id => document.getElementById(id);
+
+function playAlertBeep() {
+try {
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+if (!AudioCtx) return;
+const ctx = new AudioCtx();
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = "sine";
+osc.frequency.setValueAtTime(880, ctx.currentTime);
+gain.gain.setValueAtTime(0.08, ctx.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start();
+osc.stop(ctx.currentTime + 0.36);
+} catch {
+// Ignore autoplay restrictions
+}
+}
+
+function toast(message) {
+const t = $("toast");
+t.textContent = message;
+t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+function escapeHTML(value) {
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
+}
+
+function isSafeUrl(url) {
+if (!url) return false;
+try {
+const parsed = new URL(url, window.location.origin);
+return parsed.protocol === "https:" || parsed.protocol === "http:";
+} catch {
+return false;
+}
+}
+
+function syncModalImagePreview() {
+const url = $("modalItemImage").value.trim();
+const img = $("modalImagePreview");
+if (isSafeUrl(url)) {
+img.src = url;
+img.style.display = "block";
+} else {
+img.removeAttribute("src");
+img.style.display = "none";
+}
+}
+
+$("modalImagePreview").addEventListener("error", () => {
+$("modalImagePreview").style.display = "none";
+});
+$("modalItemImage").addEventListener("input", syncModalImagePreview);
+$("modalItemImage").addEventListener("change", syncModalImagePreview);
+
+$("modalImageFile").addEventListener("change", async e => {
+const file = e.target.files?.[0];
+if (!file) return;
+
+if (!file.type.startsWith("image/")) {
+toast("Please select a valid image file.");
+e.target.value = "";
+return;
+}
+
+if (file.size > MAX_IMAGE_BYTES) {
+toast("Image size must be 5MB or less.");
+e.target.value = "";
+return;
+}
+
+const uploadBtn = $("uploadImageBtn");
+const statusEl = $("uploadStatus");
+uploadBtn.disabled = true;
+uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+statusEl.textContent = "Uploading image...";
+
+try {
+const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+const filePath = `items/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+const { error: uploadError } = await supabase.storage
+.from(IMAGE_BUCKET)
+.upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+if (uploadError) throw uploadError;
+
+const { data: pubData } = supabase.storage
+.from(IMAGE_BUCKET)
+.getPublicUrl(filePath);
+
+const publicUrl = pubData?.publicUrl || "";
+if (!publicUrl) throw new Error("Could not get public image URL.");
+
+$("modalItemImage").value = publicUrl;
+syncModalImagePreview();
+statusEl.textContent = "Uploaded ✓";
+toast("Image uploaded successfully!");
+} catch (error) {
+console.error("Image upload error:", error);
+statusEl.textContent = "Upload failed";
+toast("Upload failed: " + error.message);
+} finally {
+uploadBtn.disabled = false;
+uploadBtn.innerHTML = '<i class="fas fa-upload"></i> Upload Image';
+e.target.value = "";
+}
+});
+
+function formatDate(value) {
+if (!value) return "—";
+const date = new Date(value + (String(value).length === 10 ? "T00:00:00" : ""));
+if (Number.isNaN(date.getTime())) return String(value);
+return date.toLocaleDateString("en-IN", {
+day:"2-digit",month:"short",year:"numeric"
+});
+}
+
+function dateForInput(value) {
+if (!value) return "";
+const str = String(value);
+if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0,10);
+const d = new Date(str);
+if (Number.isNaN(d.getTime())) return "";
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function money(value) {
+return "₹" + Number(value || 0).toLocaleString("en-IN");
+}
+
+function statusLabel(status) {
+return ({
+pending:"Pending",
+inprogress:"In Progress",
+completed:"Completed",
+cancelled:"Cancelled"
+})[status] || status || "Pending";
+}
+
+function getBookingCode(b) {
+return b.booking_code || b.id || "—";
+}
+
+function isPartOrderRecord(b) {
+const msgText = String(b.message || "");
+return Boolean(b.sku) || msgText.includes("[PART BOOKING]") || String(getBookingCode(b)).startsWith("P");
+}
+
+function normalizePhoneForWa(phone) {
+const digits = String(phone || "").replace(/\D/g, "");
+if (digits.length === 10) return "91" + digits;
+return digits;
+}
+
+function sendWhatsAppUpdate(id) {
+const b = bookings.find(x => String(x.id) === String(id));
+if (!b) return;
+const waNum = normalizePhoneForWa(b.phone);
+if (!waNum) {
+toast("Customer phone number is missing.");
+return;
+}
+const code = getBookingCode(b);
+const techLine = b.technician_name
+? `\nAssigned Technician: ${b.technician_name}${b.technician_phone ? ` (${b.technician_phone})` : ""}`
+: "";
+const skuLine = b.sku ? `\nPart SKU: ${b.sku}` : "";
+const text =
+`Hello ${b.name || "Customer"},\n` +
+`Update from *Volt & Flow* regarding Job *${code}*:\n` +
+`Service: ${b.service}\n` +
+`Status: *${statusLabel(b.status)}*${skuLine}${techLine}\n` +
+`Total Amount: ${money(b.amount)}\n` +
+`Track live: ${window.location.origin}/booking-tracking.html?id=${encodeURIComponent(code)}`;
+
+window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}
+
+function printInvoice(id) {
+const b = bookings.find(x => String(x.id) === String(id));
+if (!b) return;
+const code = getBookingCode(b);
+const total = Number(b.amount || 0);
+const unit = Number(b.unit_price || 0);
+const serviceFee = unit > 0 && total >= unit ? total - unit : total;
+const win = window.open("", "_blank", "width=760,height=860");
+if (!win) {
+toast("Please allow pop-ups to print invoice.");
+return;
+}
+
+const invoiceHtml = [
+'<!DOCTYPE html>',
+'<html><head><title>Invoice ' + escapeHTML(code) + ' | Volt &amp; Flow</title>',
+'<style>',
+'body{font-family:system-ui,Segoe UI,Arial,sans-serif;padding:36px;color:#0f172a;max-width:720px;margin:auto}',
+'.top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0b3b5c;padding-bottom:18px;margin-bottom:24px}',
+'h1{color:#0b3b5c;margin:0;font-size:26px}',
+'.meta{text-align:right;font-size:14px;color:#475569}',
+'.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;font-size:14px}',
+'.box{background:#f8fafc;padding:14px;border-radius:10px;border:1px solid #e2e8f0}',
+'table{width:100%;border-collapse:collapse;margin-top:10px}',
+'th{background:#0b3b5c;color:#fff;text-align:left;padding:10px 12px;font-size:13px}',
+'td{padding:11px 12px;border-bottom:1px solid #e2e8f0;font-size:14px}',
+'.total-row td{font-weight:800;font-size:16px;background:#fef3c7;border-top:2px solid #f5b041}',
+'.foot{margin-top:34px;font-size:13px;color:#64748b;text-align:center}',
+'@media print{.no-print{display:none}}',
+'</style></head><body>',
+'<div class="top">',
+'  <div><h1>&#9889; Volt &amp; Flow</h1><p style="margin:4px 0 0;color:#475569">Licensed Electrical &amp; Plumbing Services</p></div>',
+'  <div class="meta"><strong>INVOICE</strong><br>Job ID: ' + escapeHTML(code) + '<br>Date: ' + escapeHTML(formatDate(b.preferred_date || b.created_at)) + '<br>Status: ' + escapeHTML(statusLabel(b.status)) + '</div>',
+'</div>',
+'<div class="grid">',
+'  <div class="box"><strong>Billed To:</strong><br>' + escapeHTML(b.name) + '<br>Phone: ' + escapeHTML(b.phone) + '</div>',
+'  <div class="box"><strong>Assigned Technician:</strong><br>' + escapeHTML(b.technician_name || "Volt & Flow Specialist") + '<br>' + escapeHTML(b.technician_phone || "Support: +91 12345 67890") + '</div>',
+'</div>',
+'<table>',
+'  <thead><tr><th>Description</th><th>SKU</th><th style="text-align:right">Amount</th></tr></thead>',
+'  <tbody>',
+unit > 0 ? '<tr><td>Spare Part / Hardware Item (' + escapeHTML(b.service) + ')</td><td>' + escapeHTML(b.sku || "—") + '</td><td style="text-align:right">' + money(unit) + '</td></tr>' : '',
+'    <tr><td>Service &amp; Inspection Charges (' + escapeHTML(b.service) + ')</td><td>' + (unit > 0 ? "SERVICE" : escapeHTML(b.sku || "SERVICE")) + '</td><td style="text-align:right">' + money(serviceFee) + '</td></tr>',
+'    <tr class="total-row"><td colspan="2">Grand Total</td><td style="text-align:right">' + money(total) + '</td></tr>',
+'  </tbody>',
+'</table>',
+b.message ? '<p style="margin-top:16px;font-size:13px;color:#475569"><strong>Notes:</strong> ' + escapeHTML(b.message) + '</p>' : '',
+'<div class="foot">Thank you for choosing Volt &amp; Flow! Includes 30-Day Service Workmanship Warranty.<br><br>',
+'<button class="no-print" onclick="window.print()" style="padding:10px 22px;background:#0b3b5c;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer">Print / Save PDF</button></div>',
+'<' + '/body><' + '/html>'
+].join('');
+
+win.document.open();
+win.document.write(invoiceHtml);
+win.document.close();
+}
+
+function switchAdminTab(tabName, button) {
+document.querySelectorAll(".admin-tab-btn").forEach(btn => btn.classList.remove("active"));
+if (button) {
+button.classList.add("active");
+} else {
+const fallback = document.querySelector(`.admin-tab-btn[data-tab="${tabName}"]`);
+if (fallback) fallback.classList.add("active");
+}
+document.querySelectorAll(".admin-section").forEach(sec => sec.classList.remove("active"));
+const target = $("section-" + tabName);
+if (target) target.classList.add("active");
+}
+
+document.querySelectorAll(".vf-side-nav [data-go]").forEach(button => {
+button.addEventListener("click", () => {
+document.querySelectorAll(".vf-side-nav button").forEach(item => item.classList.remove("active"));
+button.classList.add("active");
+const tab = button.dataset.go;
+const targetId = button.dataset.target;
+switchAdminTab(tab);
+
+if (tab === "bookings") loadBookings();
+
+if (targetId === "editModal") {
+if (bookings.length) {
+openEditBooking(bookings[0].id);
+} else {
+openAddBooking();
+}
+return;
+}
+
+if (targetId) {
+const el = $(targetId);
+if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+});
+});
+
+function loadWebsiteControlForm() {
+let saved = {};
+try {
+saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+} catch {
+saved = {};
+}
+const cfg = { ...DEFAULT_SETTINGS, ...saved };
+$("cfgBannerVisible").checked = Boolean(cfg.bannerVisible);
+$("cfgBannerText").value = cfg.bannerText;
+$("cfgPromoCode").value = cfg.promoCode;
+$("cfgReferralCode").value = cfg.referralCode;
+$("cfgElectricianFee").value = cfg.electricianFee;
+$("cfgPlumberFee").value = cfg.plumberFee;
+$("cfgAvailabilityMode").value = cfg.availabilityMode;
+$("cfgPincodes").value = cfg.pincodes;
+$("cfgSupportPhone").value = cfg.supportPhone;
+$("cfgSupportEmail").value = cfg.supportEmail;
+}
+
+async function syncSettingsToSupabase(cfg) {
+try {
+await supabase.from("site_content").upsert([
+{
+content_key: "contact",
+content_value: {
+phone: cfg.supportPhone,
+email: cfg.supportEmail
+}
+}
+], { onConflict: "content_key" });
+} catch (err) {
+console.warn("site_content sync skipped:", err?.message || err);
+}
+}
+
+async function saveWebsiteControl() {
+const cfg = {
+bannerVisible: $("cfgBannerVisible").checked,
+bannerText: $("cfgBannerText").value.trim() || DEFAULT_SETTINGS.bannerText,
+promoCode: ($("cfgPromoCode").value.trim() || DEFAULT_SETTINGS.promoCode).toUpperCase(),
+referralCode: ($("cfgReferralCode").value.trim() || DEFAULT_SETTINGS.referralCode).toUpperCase(),
+electricianFee: Math.max(0, Number($("cfgElectricianFee").value || 0)),
+plumberFee: Math.max(0, Number($("cfgPlumberFee").value || 0)),
+availabilityMode: $("cfgAvailabilityMode").value || "auto",
+pincodes: $("cfgPincodes").value.trim() || DEFAULT_SETTINGS.pincodes,
+supportPhone: $("cfgSupportPhone").value.trim() || DEFAULT_SETTINGS.supportPhone,
+supportEmail: $("cfgSupportEmail").value.trim() || DEFAULT_SETTINGS.supportEmail
+};
+localStorage.setItem(SETTINGS_KEY, JSON.stringify(cfg));
+await syncSettingsToSupabase(cfg);
+toast("Website control settings saved!");
+}
+
+async function resetWebsiteControl() {
+localStorage.setItem(SETTINGS_KEY, JSON.stringify(DEFAULT_SETTINGS));
+loadWebsiteControlForm();
+await syncSettingsToSupabase(DEFAULT_SETTINGS);
+toast("Website settings reset to defaults.");
+}
+
+async function checkAdminAuth() {
+try {
+const { data:{user}, error } = await supabase.auth.getUser();
+
+if (error || !user) {
+window.location.replace("login.html");
+return false;
+}
+
+const { data:adminRecord, error:adminError } = await supabase
+.from("admin_users")
+.select("user_id")
+.eq("user_id", user.id)
+.maybeSingle();
+
+if (adminError) {
+console.error(adminError);
+alert("Admin verification failed. Please check admin_users RLS policy.");
+await supabase.auth.signOut();
+window.location.replace("login.html");
+return false;
+}
+
+if (!adminRecord) {
+alert("Access denied. This account is not an Admin.");
+await supabase.auth.signOut();
+window.location.replace("login.html");
+return false;
+}
+
+adminUser = user;
+$("adminEmail").textContent = user.email || "Admin";
+return true;
+
+} catch (error) {
+console.error(error);
+alert("Authentication error: " + error.message);
+window.location.replace("login.html");
+return false;
+}
+}
+
+async function logout() {
+if (realtimeChannel) {
+await supabase.removeChannel(realtimeChannel);
+}
+const { error } = await supabase.auth.signOut();
+if (error) {
+toast("Logout failed: " + error.message);
+return;
+}
+window.location.replace("login.html");
+}
+
+function subscribeRealtimeBookings() {
+if (realtimeChannel) return;
+realtimeChannel = supabase
+.channel("admin-bookings-live")
+.on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, payload => {
+if (payload.eventType === "INSERT") {
+playAlertBeep();
+toast("New booking received: " + (payload.new?.booking_code || payload.new?.name || ""));
+}
+loadBookings(true);
+})
+.subscribe();
+}
+
+async function loadBookings(silent = false) {
+if (!silent) {
+$("adminBookingsBody").innerHTML =
+'<tr><td colspan="7" style="text-align:center;padding:30px">Loading bookings...</td></tr>';
+}
+
+const { data, error } = await supabase
+.from("bookings")
+.select("*")
+.order("created_at", { ascending:false });
+
+if (error) {
+console.error(error);
+$("adminBookingsBody").innerHTML =
+'<tr><td colspan="7" style="text-align:center;padding:30px;color:#dc2626">Unable to load bookings: '+escapeHTML(error.message)+'</td></tr>';
+toast("Database error: " + error.message);
+return;
+}
+
+bookings = data || [];
+updateAdminStats();
+renderAdminTable();
+}
+
+function updateAdminStats() {
+const total = bookings.length;
+const pending = bookings.filter(b => b.status === "pending").length;
+const inprogress = bookings.filter(b => b.status === "inprogress").length;
+const completed = bookings.filter(b => b.status === "completed").length;
+
+const revenue = bookings
+.filter(b => b.status === "completed")
+.reduce((sum,b) => sum + Number(b.amount || 0),0);
+
+$("statTotal").textContent = total;
+$("statPending").textContent = pending;
+$("statInProgress").textContent = inprogress;
+$("statCompleted").textContent = completed;
+$("statRevenue").textContent = money(revenue);
+}
+
+function filterBookings(filter, button) {
+currentFilter = filter;
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+btn.classList.remove("active");
+});
+
+if (button) button.classList.add("active");
+renderAdminTable();
+}
+
+async function quickUpdateStatus(id, newStatus) {
+const { error } = await supabase
+.from("bookings")
+.update({ status: newStatus })
+.eq("id", id);
+
+if (error) {
+console.error(error);
+toast("Status update failed: " + error.message);
+await loadBookings();
+return;
+}
+
+toast("Status updated to " + statusLabel(newStatus));
+await loadBookings(true);
+}
+
+function renderAdminTable() {
+const tbody = $("adminBookingsBody");
+const search = $("adminSearch").value.trim().toLowerCase();
+
+let list = [...bookings];
+
+if (currentFilter === "parts") {
+list = list.filter(b => isPartOrderRecord(b));
+} else if (currentFilter !== "all") {
+list = list.filter(b => String(b.status || "").toLowerCase() === currentFilter);
+}
+
+if (search) {
+list = list.filter(b => {
+const text = [
+getBookingCode(b),b.sku,b.name,b.phone,b.service,b.status,b.message,b.technician_name,b.technician_phone
+].join(" ").toLowerCase();
+return text.includes(search);
+});
+}
+
+if (!list.length) {
+tbody.innerHTML =
+'<tr><td colspan="7" style="text-align:center;padding:32px;color:#475569">No bookings match your filter.</td></tr>';
+return;
+}
+
+tbody.innerHTML = list.map(b => {
+const status = String(b.status || "pending").toLowerCase();
+const statusClass = ["pending","completed","inprogress","cancelled"].includes(status)
+? "status-"+status : "status-pending";
+const msgText = String(b.message || "");
+const isPartOrder = isPartOrderRecord(b);
+const hasImg = isSafeUrl(b.item_image);
+const unitPriceVal = Number(b.unit_price || 0);
+
+return `
+<tr>
+<td>
+<strong>${escapeHTML(getBookingCode(b))}</strong>
+${b.sku ? `<div><span class="sku-badge">SKU: ${escapeHTML(b.sku)}</span></div>` : ""}
+</td>
+<td>
+<strong>${escapeHTML(b.name)}</strong>
+<div class="sub-price"><i class="fas fa-phone-alt"></i> ${escapeHTML(b.phone)}</div>
+</td>
+<td>
+<div class="item-preview-row">
+${hasImg ? `<img src="${escapeHTML(b.item_image)}" alt="${escapeHTML(b.service)}" class="order-thumb" onerror="this.style.display='none'">` : ""}
+<div>
+<strong>${escapeHTML(b.service)}</strong>
+${isPartOrder ? '<span class="part-pill">Part Order</span>' : ''}
+${b.technician_name ? `<div><span class="tech-badge"><i class="fas fa-user-cog"></i> ${escapeHTML(b.technician_name)}${b.technician_phone ? ` • ${escapeHTML(b.technician_phone)}` : ""}</span></div>` : ""}
+${msgText ? `<span class="booking-note">${escapeHTML(msgText)}</span>` : ''}
+</div>
+</div>
+</td>
+<td>${escapeHTML(formatDate(b.preferred_date))}</td>
+<td>
+<span class="status-badge ${statusClass}">${escapeHTML(statusLabel(status))}</span>
+<select class="status-select" data-status-id="${escapeHTML(b.id)}" aria-label="Change booking status">
+<option value="pending" ${status === "pending" ? "selected" : ""}>Pending</option>
+<option value="inprogress" ${status === "inprogress" ? "selected" : ""}>In Progress</option>
+<option value="completed" ${status === "completed" ? "selected" : ""}>Completed</option>
+<option value="cancelled" ${status === "cancelled" ? "selected" : ""}>Cancelled</option>
+</select>
+</td>
+<td>
+<strong>${money(b.amount)}</strong>
+${unitPriceVal > 0 ? `<span class="sub-price">Item: ${money(unitPriceVal)}</span>` : ""}
+</td>
+<td>
+<div class="action-stack">
+<button type="button" class="btn btn-sm" data-edit="${escapeHTML(b.id)}" title="Edit / Assign Tech">
+<i class="fas fa-edit"></i>
+</button>
+<button type="button" class="btn btn-sm btn-wa" data-wa="${escapeHTML(b.id)}" title="Send WhatsApp Update">
+<i class="fab fa-whatsapp"></i>
+</button>
+<button type="button" class="btn btn-sm btn-inv" data-inv="${escapeHTML(b.id)}" title="Print Invoice">
+<i class="fas fa-file-invoice"></i>
+</button>
+<button type="button" class="btn btn-sm" style="background:#e2e8f0;color:#dc2626;box-shadow:none" data-delete="${escapeHTML(b.id)}" title="Delete">
+<i class="fas fa-trash"></i>
+</button>
+</div>
+</td>
+</tr>`;
+}).join("");
+
+tbody.querySelectorAll("[data-status-id]").forEach(select => {
+select.addEventListener("change", () => quickUpdateStatus(select.dataset.statusId, select.value));
+});
+tbody.querySelectorAll("[data-edit]").forEach(button => {
+button.addEventListener("click", () => openEditBooking(button.dataset.edit));
+});
+tbody.querySelectorAll("[data-wa]").forEach(button => {
+button.addEventListener("click", () => sendWhatsAppUpdate(button.dataset.wa));
+});
+tbody.querySelectorAll("[data-inv]").forEach(button => {
+button.addEventListener("click", () => printInvoice(button.dataset.inv));
+});
+tbody.querySelectorAll("[data-delete]").forEach(button => {
+button.addEventListener("click", () => deleteBooking(button.dataset.delete));
+});
+}
+
+function setServiceValue(value) {
+const select = $("modalService");
+const service = String(value || "electrical");
+
+if (![...select.options].some(option => option.value === service)) {
+const option = document.createElement("option");
+option.value = service;
+option.textContent = service;
+select.appendChild(option);
+}
+select.value = service;
+}
+
+function openEditBooking(id) {
+const b = bookings.find(x => String(x.id) === String(id));
+if (!b) return;
+
+modalMode = "edit";
+editingId = b.id;
+
+$("modalTitle").innerHTML = '<i class="fas fa-edit"></i> Edit Booking / Assign Technician';
+$("modalJobId").value = getBookingCode(b);
+$("modalSku").value = b.sku || "";
+$("modalUnitPrice").value = Number(b.unit_price || 0);
+$("modalTechName").value = b.technician_name || "";
+$("modalTechPhone").value = b.technician_phone || "";
+$("modalItemImage").value = b.item_image || "";
+$("uploadStatus").textContent = "JPG, PNG, WEBP up to 5MB";
+$("modalName").value = b.name || "";
+$("modalPhone").value = b.phone || "";
+setServiceValue(b.service);
+$("modalDate").value = dateForInput(b.preferred_date);
+$("modalStatus").value = b.status || "pending";
+$("modalAmount").value = Number(b.amount || 0);
+$("modalMessage").value = b.message || "";
+syncModalImagePreview();
+
+$("editModal").classList.add("show");
+}
+
+function openAddBooking() {
+modalMode = "add";
+editingId = null;
+
+$("modalTitle").innerHTML = '<i class="fas fa-plus"></i> New Booking / Order';
+$("modalJobId").value = "AUTO";
+$("modalSku").value = "";
+$("modalUnitPrice").value = "0";
+$("modalTechName").value = "";
+$("modalTechPhone").value = "";
+$("modalItemImage").value = "";
+$("uploadStatus").textContent = "JPG, PNG, WEBP up to 5MB";
+$("modalName").value = "";
+$("modalPhone").value = "";
+setServiceValue("electrical");
+$("modalDate").value = "";
+$("modalStatus").value = "pending";
+$("modalAmount").value = "0";
+$("modalMessage").value = "";
+syncModalImagePreview();
+
+$("editModal").classList.add("show");
+}
+
+function closeModal() {
+$("editModal").classList.remove("show");
+editingId = null;
+}
+
+$("editModal").addEventListener("click", e => {
+if (e.target.id === "editModal") closeModal();
+});
+
+document.addEventListener("keydown", e => {
+if (e.key === "Escape" && $("editModal").classList.contains("show")) {
+closeModal();
+}
+});
+
+async function saveBooking() {
+const sku = $("modalSku").value.trim().toUpperCase() || null;
+const unitPrice = Number($("modalUnitPrice").value || 0);
+const technicianName = $("modalTechName").value.trim() || null;
+const technicianPhone = $("modalTechPhone").value.trim() || null;
+const itemImage = $("modalItemImage").value.trim() || null;
+const name = $("modalName").value.trim();
+const phone = $("modalPhone").value.trim();
+const service = $("modalService").value;
+const preferredDate = $("modalDate").value || null;
+const status = $("modalStatus").value;
+const amount = Number($("modalAmount").value || 0);
+const message = $("modalMessage").value.trim() || null;
+
+if (!name) {
+toast("Please enter customer name.");
+return;
+}
+
+if (!phone) {
+toast("Please enter customer phone.");
+return;
+}
+
+if (!Number.isFinite(unitPrice) || unitPrice < 0 || !Number.isFinite(amount) || amount < 0) {
+toast("Please enter valid prices.");
+return;
+}
+
+const saveButton = $("saveButton");
+saveButton.disabled = true;
+saveButton.textContent = "Saving...";
+
+try {
+const payload = {
+sku,
+unit_price:unitPrice,
+technician_name:technicianName,
+technician_phone:technicianPhone,
+item_image:itemImage,
+name,
+phone,
+service,
+preferred_date:preferredDate,
+status,
+amount,
+message
+};
+
+let result;
+
+if (modalMode === "edit") {
+result = await supabase
+.from("bookings")
+.update(payload)
+.eq("id", editingId);
+} else {
+const bookingCode = "VF-" + Date.now().toString().slice(-8);
+
+result = await supabase
+.from("bookings")
+.insert([{
+...payload,
+booking_code:bookingCode,
+customer_id:null
+}]);
+}
+
+if (result.error) throw result.error;
+
+closeModal();
+toast(modalMode === "edit" ? "Booking updated successfully." : "New booking added successfully.");
+await loadBookings(true);
+
+} catch (error) {
+console.error(error);
+toast("Save failed: " + error.message);
+} finally {
+saveButton.disabled = false;
+saveButton.innerHTML = '<i class="fas fa-save"></i> Save Changes';
+}
+}
+
+async function deleteBooking(id) {
+const booking = bookings.find(b => String(b.id) === String(id));
+if (!booking) return;
+
+if (!confirm("Delete booking " + getBookingCode(booking) + "? This cannot be undone.")) return;
+
+const { error } = await supabase
+.from("bookings")
+.delete()
+.eq("id", id);
+
+if (error) {
+console.error(error);
+toast("Delete failed: " + error.message);
+return;
+}
+
+toast("Booking deleted successfully.");
+await loadBookings(true);
+}
+
+function exportBookings() {
+if (!bookings.length) {
+toast("No bookings available to export.");
+return;
+}
+
+const header = ["Job ID","SKU","Customer","Phone","Service","Technician","Tech Phone","Item Price","Total Amount","Date","Status","Notes"];
+
+const rows = bookings.map(b => [
+getBookingCode(b),
+b.sku || "",
+b.name || "",
+b.phone || "",
+b.service || "",
+b.technician_name || "",
+b.technician_phone || "",
+b.unit_price || 0,
+b.amount || 0,
+b.preferred_date || "",
+b.status || "",
+b.message || ""
+]);
+
+const csv = [header,...rows].map(row =>
+row.map(value => '"' + String(value ?? "").replace(/"/g,'""') + '"').join(",")
+).join("\r\n");
+
+const blob = new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+const url = URL.createObjectURL(blob);
+const link = document.createElement("a");
+
+link.href = url;
+link.download = "volt-flow-bookings-" + new Date().toISOString().slice(0,10) + ".csv";
+
+document.body.appendChild(link);
+link.click();
+link.remove();
+URL.revokeObjectURL(url);
+
+toast("CSV exported successfully.");
+}
+
+window.logout = logout;
+window.loadBookings = loadBookings;
+window.switchAdminTab = switchAdminTab;
+window.saveWebsiteControl = saveWebsiteControl;
+window.resetWebsiteControl = resetWebsiteControl;
+window.filterBookings = filterBookings;
+window.renderAdminTable = renderAdminTable;
+window.openAddBooking = openAddBooking;
+window.closeModal = closeModal;
+window.saveBooking = saveBooking;
+window.exportBookings = exportBookings;
+
+async function initAdmin() {
+loadWebsiteControlForm();
+const allowed = await checkAdminAuth();
+if (!allowed) return;
+await loadBookings();
+subscribeRealtimeBookings();
+}
+
+initAdmin();
+</script>
+
+</body>
+</html>
